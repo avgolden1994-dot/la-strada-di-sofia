@@ -134,8 +134,9 @@ const svg=(d,n)=>`<svg viewBox="0 0 200 200" role="img" aria-label="${n}">${d}</
 const segno={stop:svg(STOP,'Segnale STOP'),tri:svg(TRI,'Triangolo con la punta in giù')};
 const macchina=(c,v)=>`<rect x="-15" y="-28" width="30" height="56" rx="9" fill="${c}"/><rect x="-11" y="-15" width="22" height="11" rx="3" fill="${v}"/><rect x="-10" y="11" width="20" height="8" rx="3" fill="${v}"/><path d="M-12-26h7M5-26h7" stroke="#fff3c4" stroke-width="4"/>`;
 const auto=(id,x,y,g,c,nome)=>`<g id="${id}" class="auto" role="button" tabindex="0" aria-label="${nome}"><g class="va"><g transform="translate(${x} ${y})"><circle r="46" fill="transparent"/><circle class="anello" r="44" fill="none" stroke="#ffd9a0" stroke-width="5"/><g transform="rotate(${g})">${macchina(c,'#c9ecff')}</g></g></g></g>`;
-// Strada vista dall'alto, guida a destra: Sofia sale, l'auto blu arriva da destra.
-const incrocio=`<svg viewBox="0 0 320 320" aria-label="Incrocio visto dall'alto"><rect width="320" height="320" rx="22" fill="#3d5a3a"/><path d="M115 0h90v115h115v90H205v115h-90V205H0v-90h115z" fill="#50525a"/><path d="M160 0v105M160 215v105M0 160h105M215 160h105" stroke="#fff" stroke-width="3" stroke-dasharray="13 11"/>${auto('rossa',183,258,0,'#c8102e','Auto rossa di Sofia')}${auto('blu',258,137,-90,'#1d3f91','Auto blu, da destra')}<g font-family="Lexend,Verdana" font-weight="700" font-size="17" fill="#fff" text-anchor="middle"><text x="60" y="264">Sofia</text><text x="262" y="62">Destra</text></g><path d="M298 88h-62m13-11-13 11 13 11" fill="none" stroke="#ffd9a0" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+// Strada vista dall'alto, guida a destra: Sofia sale. Nel ripasso l'auto blu arriva da sinistra, così conta la regola e non il colore.
+const disegna=sin=>`<svg viewBox="0 0 320 320" aria-label="Incrocio visto dall'alto"><rect width="320" height="320" rx="22" fill="#3d5a3a"/><path d="M115 0h90v115h115v90H205v115h-90V205H0v-90h115z" fill="#50525a"/><path d="M160 0v105M160 215v105M0 160h105M215 160h105" stroke="#fff" stroke-width="3" stroke-dasharray="13 11"/>${auto('rossa',183,258,0,'#c8102e','Auto rossa di Sofia')}${sin?auto('blu',62,183,90,'#1d3f91','Auto blu, da sinistra'):auto('blu',258,137,-90,'#1d3f91','Auto blu, da destra')}<g font-family="Lexend,Verdana" font-weight="700" font-size="17" fill="#fff" text-anchor="middle"><text x="${sin?262:60}" y="264">Sofia</text><text x="${sin?58:262}" y="${sin?256:62}">${sin?'Sinistra':'Destra'}</text></g><path d="${sin?'M26 226h62m-13-11 13 11-13 11':'M298 88h-62m13-11-13 11 13 11'}" fill="none" stroke="#ffd9a0" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+const incrocio=disegna(false);
 const icona={
 mano:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 13V6a1.5 1.5 0 0 1 3 0v5V4a1.5 1.5 0 0 1 3 0v7-6a1.5 1.5 0 0 1 3 0v7-4a1.5 1.5 0 0 1 3 0v7c0 4-2.500 7-6.500 7S7 20 5 16l-1.500-3c-.6-1.500 1.500-2.300 2.300-1z"/></svg>',
 via:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21V4M5 11l7-7 7 7"/></svg>',
@@ -233,6 +234,31 @@ async function vf(k,sfondo='s24'){
   return ok;
 }
 
+// Prove pratiche: chi guarda guida, nella storia e di nuovo nel ripasso.
+const PROVE={
+inc:sin=>finche(async()=>{
+    figura(disegna(sin),true);dici('q1');
+    const r=await tocco([$('rossa'),$('blu')]),ok=r.id===(sin?'rossa':'blu');zitto();
+    r.parentNode.classList.add('fermo');
+    const via=(id,v)=>$(id).firstChild.style.transform=v,rossa=()=>via('rossa','translateY(-300px)'),blu=()=>via('blu',`translateX(${sin?300:-300}px)`);
+    if(ok){(sin?rossa:blu)();await attesa(1300);(sin?blu:rossa)();await attesa(900)}
+    else{via('rossa','translateY(-72px)');via('blu',`translateX(${sin?45:-26}px)`);await attesa(900)}
+    return ok;
+  },async()=>{scena('s17');await dici('w1');figura(disegna(sin),true);$('figura').firstChild.classList.add('fermo')},'r1'),
+stop:()=>finche(async()=>{
+    scena('s20');figura(segno.stop);
+    azioni('<button class="ped"><i></i>Freno</button><button class="ped"><i></i>Acceleratore</button>','pedali');
+    dici('q2');const [freno,gas]=$('azioni').children,r=await tocco([freno,gas]);zitto();return r===freno;
+  },async()=>{scena('v21');await dici('w2');figura(segno.stop,true)},'r2'),
+tri:()=>finche(async()=>{
+    scena('s23');figura(segno.tri);
+    azioni(`<button class="b">${icona.mano}Mi fermo per forza</button><button class="b">${icona.via}Rallento, guardo e passo</button>`);
+    const [fermo,passo]=$('azioni').children;
+    // Illumina il pulsante mentre la voce lo legge: chi fatica a leggere segue la luce.
+    const t=voce.ontimeupdate=()=>{const s=voce.currentTime;fermo.classList.toggle('luce',s>PAUSE_Q3[0]&&s<PAUSE_Q3[1]);passo.classList.toggle('luce',s>=PAUSE_Q3[1])};
+    dici('q3');const r=await tocco([fermo,passo]);voce.ontimeupdate=null;zitto();return r===passo;
+  },async()=>{scena('s22');await dici('w3');figura(segno.tri,true)},'r3')};
+
 const CAPITOLI=[
 async function apertura(){
   scena('v11');await dici('s1');
@@ -245,14 +271,7 @@ async function apertura(){
 },
 async function incrocioSenzaSegnali(){
   scena('v16');await dici('s6');
-  const gia=await finche(async()=>{
-    figura(incrocio,true);dici('q1');
-    const r=await tocco([$('rossa'),$('blu')]),ok=r.id==='blu';zitto();
-    r.parentNode.classList.add('fermo');
-    if(ok){$('blu').firstChild.style.transform='translateX(-300px)';await attesa(1300);$('rossa').firstChild.style.transform='translateY(-300px)';await attesa(900)}
-    else{$('rossa').firstChild.style.transform='translateY(-72px)';$('blu').firstChild.style.transform='translateX(-26px)';await attesa(900)}
-    return ok;
-  },async()=>{scena('s17');await dici('w1');figura(incrocio,true);$('figura').firstChild.classList.add('fermo')},'r1');
+  const gia=await PROVE.inc();
   if(!gia){figura(incrocio,true);$('figura').firstChild.classList.add('fermo');await spiega('r1')}
   scena('v18');await dici('s7');
   scena('s19');azioni(`<button class="tel" aria-label="Rifiuta la chiamata di Marco">${icona.tel}</button>`);
@@ -261,24 +280,13 @@ async function incrocioSenzaSegnali(){
 },
 async function stop(){
   scena('s20');figura(segno.stop);await dici('s9');
-  const gia=await finche(async()=>{
-    scena('s20');figura(segno.stop);
-    azioni('<button class="ped"><i></i>Freno</button><button class="ped"><i></i>Acceleratore</button>','pedali');
-    dici('q2');const [freno,gas]=$('azioni').children,r=await tocco([freno,gas]);zitto();return r===freno;
-  },async()=>{scena('v21');await dici('w2');figura(segno.stop,true)},'r2');
+  const gia=await PROVE.stop();
   if(!gia){figura(segno.stop,true);await spiega('r2')}
   scena('s22');await dici('s10');
 },
 async function triangolo(){
   scena('s23');figura(segno.tri);await dici('s11');
-  const gia=await finche(async()=>{
-    scena('s23');figura(segno.tri);
-    azioni(`<button class="b">${icona.mano}Mi fermo per forza</button><button class="b">${icona.via}Rallento, guardo e passo</button>`);
-    const [fermo,passo]=$('azioni').children;
-    // Illumina il pulsante mentre la voce lo legge: chi fatica a leggere segue la luce.
-    const t=voce.ontimeupdate=()=>{const s=voce.currentTime;fermo.classList.toggle('luce',s>PAUSE_Q3[0]&&s<PAUSE_Q3[1]);passo.classList.toggle('luce',s>=PAUSE_Q3[1])};
-    dici('q3');const r=await tocco([fermo,passo]);voce.ontimeupdate=null;zitto();return r===passo;
-  },async()=>{scena('s22');await dici('w3');figura(segno.tri,true)},'r3');
+  const gia=await PROVE.tri();
   if(!gia){figura(segno.tri,true);await spiega('r3')}
   scena('s24');await dici('s12');
 },
@@ -303,9 +311,17 @@ async function vai(da){
   $('inizio').hidden=true;$('pausa').hidden=false;mem.set('lingua',lingua);
   musica.src=file('musica.mp3');musica.play().catch(()=>{});
   if(!da){
-    // Ripasso: le domande sbagliate l'ultima volta tornano all'inizio.
+    // Ripasso: per ogni regola sbagliata si torna alla guida, poi si risponde alla domanda d'esame.
     const errori=mem.get('errori',[]).filter(k=>QUIZ[k]);
-    if(errori.length){scena('s22');await dici('precedenti');const restano=[];for(const k of errori)if(!await vf(k,'s22'))restano.push(k);mem.set('errori',restano);scrivi()}
+    if(errori.length){
+      scena('s22');await dici('precedenti');
+      const restano=[];
+      for(const f of new Set(errori.map(k=>QUIZ[k].f))){
+        scena(f==='inc'?'v16':f==='stop'?'s20':'s23');await PROVE[f](true);
+        for(const k of errori)if(QUIZ[k].f===f&&!await vf(k,'s22'))restano.push(k);
+      }
+      mem.set('errori',restano);scrivi();
+    }
   }
   for(let i=da;i<CAPITOLI.length;i++){mem.set('capitolo',i);await CAPITOLI[i]()}
 }

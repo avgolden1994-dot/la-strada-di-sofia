@@ -62,6 +62,58 @@ L'ordine segue la storia e parte dai temi più sbagliati. L'elenco copre gli arg
 - Dalla puntata 10 in poi, aggiungere una simulazione alla settimana con audio.
 - Presentare la domanda d'esame solo quando nelle simulazioni fa stabilmente 3 errori o meno.
 
+## Ripassi
+
+Ogni ripasso è una scena da giocare, non un elenco di domande.
+
+1. Si torna alla guida nella situazione sbagliata, ma **cambiata**: l'auto arriva dall'altro lato, piove, è notte. Conta la regola, non il ricordo dell'immagine.
+2. Poi arriva la domanda d'esame su quella regola.
+3. Le regole tornano dopo 1, 3 e 7 puntate.
+4. Ogni 5 puntate c'è una "resa dei conti" con un personaggio: 10 domande decidono come va a finire la scena.
+
+## Coprire tutto il libro
+
+Le 25 puntate sopra insegnano le regole principali. Per toccare tutti i 6.630 quiz ministeriali servono circa 56 puntate, una ogni 150 domande al massimo. È una stima.
+
+| Argomento | Quiz | Puntate |
+|---|---|---|
+| Segnali di indicazione | 596 | 4 |
+| Segnali di pericolo | 580 | 4 |
+| Definizioni stradali e di traffico | 512 | 4 |
+| Segnali di divieto | 451 | 4 |
+| Segnali di obbligo | 420 | 3 |
+| Esempi di precedenza | 384 | 3 |
+| Norme sulla circolazione | 339 | 3 |
+| Ingombro della carreggiata | 307 | 3 |
+| Elementi del veicolo per la sicurezza | 281 | 2 |
+| Limiti di velocità | 251 | 2 |
+| Segnali di precedenza | 242 | 2 |
+| Pannelli integrativi | 239 | 2 |
+| Semafori | 209 | 2 |
+| Patenti di guida | 208 | 2 |
+| Fermata, sosta, arresto e partenza | 183 | 2 |
+| Segnali complementari | 167 | 2 |
+| Uso delle luci | 165 | 2 |
+| Segnaletica orizzontale | 160 | 2 |
+| Sorpasso | 155 | 2 |
+| Responsabilità civile, penale, amministrativa | 145 | 1 |
+| Condizioni fisiche e psichiche | 140 | 1 |
+| Distanza di sicurezza | 134 | 1 |
+| Dispositivi di equipaggiamento | 133 | 1 |
+| Prevenire gli incidenti | 126 | 1 |
+| Limitazione dei consumi | 103 | 1 |
+| **Totale** | **6.630** | **56** |
+
+Le domande dell'allenamento libero si possono leggere con la voce del telefono, senza costi.
+
 ## Costo per puntata
 
-Obiettivo: circa 100 crediti Higgsfield, con immagini animate e pochi video nei momenti forti.
+Misurato sul pilota: circa 18 crediti di immagini, 40 di video, 23 di voci. Musica e personaggi si riusano.
+
+| Metodo | Crediti a puntata | 24 puntate | 55 puntate |
+|---|---|---|---|
+| Come il pilota | 81 | 1.944 | 4.455 |
+| Video più economici (Seedance 2.0 Mini, 480p) | 62 | 1.488 | 3.410 |
+| Video sulla scheda video di casa | 41 | 984 | 2.255 |
+
+Un ripasso costa circa 5 crediti di voci, perché riusa le scene.
