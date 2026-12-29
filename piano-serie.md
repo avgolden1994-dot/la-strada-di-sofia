@@ -21,7 +21,7 @@ Sofia ha 50 anni e viene da Lima. Ha la patente, ma non guida da vent'anni: guid
 6. Finisce con 5 vero/falso presi dai quiz ministeriali. Rispondendo si sblocca il finale.
 7. Le domande sbagliate tornano finché sono giuste, e poi di nuovo in "Nelle puntate precedenti".
 8. I segnali sono disegnati con precisione, mai generati dall'AI, che spesso li deforma.
-9. I dialoghi sono in italiano semplice, perché l'esame è in italiano. Lo spagnolo aiuta solo nelle spiegazioni.
+9. I dialoghi sono in italiano semplice, perché l'esame è in italiano. Con l'aiuto in spagnolo, Rosa parla spagnolo e tutto è sottotitolato in spagnolo. Le domande d'esame si sentono prima in italiano, con la traduzione sotto.
 
 ## Le puntate
 
