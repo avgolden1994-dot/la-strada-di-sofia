@@ -32,7 +32,17 @@ const disegnaSvolta=altra=>incrocio(CROCE,freccia(altra?'M183 222v-24m-11 12 11-
 const disegnaTre=(segni=[],gialla)=>incrocio(A_T,freccia('M212 137h-20m11-10-11 10 11 10')+freccia('M183 210v-42q0-31-31-31h-44m13-11-13 11 13 11')+freccia('M100 183h30m-12-11 12 11-12 11')+auto('B',262,137,-90,'','Autobus rosso, da destra',autobus('#c8102e'),50,segni[0])+auto('H',183,266,0,'','Autobus blu, gira a sinistra',autobus('#1d5fb8'),50,segni[1])+auto('C',58,183,90,gialla?'#f0b429':'#c8102e',gialla?'Auto gialla':'Auto rossa di Sofia',undefined,44,segni[2])+(gialla?'':scritta(58,250,'Sofia')));
 // Tram: nel ripasso arriva da destra.
 const disegnaTram=destra=>incrocio(CROCE,`<path d="${destra?'M0 128h320M0 146h320':'M0 174h320M0 192h320'}" stroke="#c3c8d0" stroke-width="3"/>`+rossa()+auto('tram',destra?254:66,destra?137:183,destra?-90:90,'','Tram',tram,58)+scritta(262,264,'Sofia'));
-const FIGURE={stop:()=>segno.stop,tri:()=>segno.tri,inc:()=>disegna(false),svolta:()=>disegnaSvolta(),tre:()=>disegnaTre(['B','H','C'],true),tram:()=>disegnaTram()};
+// Semaforo: acc = luci accese (r, g, v), come nella figura d'esame quando sono tutte e tre. Il vigile è la figura ufficiale.
+const lampada=(acc,k,y,colore,spenta)=>`<circle cx="100" cy="${y}" r="24" fill="${acc.includes(k)?colore:spenta}"${acc.includes('*')&&acc.includes(k)?' class="lampeggia"':''}/>`;
+const lampade=acc=>`<rect x="66" y="8" width="68" height="184" rx="14" fill="#6f7480"/><path d="M66 20 38 26q6 26 28 30zM134 20l28 6q-6 26-28 30zM66 80l-28 6q6 26 28 30zM134 80l28 6q-6 26-28 30zM66 140l-28 6q6 26 28 30zM134 140l28 6q-6 26-28 30z" fill="#575b66"/>`+lampada(acc,'r',40,'#ff3a2f','#3d1512')+lampada(acc,'g',100,'#ffc93c','#3f3413')+lampada(acc,'v',160,'#35d673','#123a20');
+const COLORI={r:['rossa','roja'],g:['gialla','amarilla'],v:['verde','verde']};
+const semaforo=acc=>svg(lampade(acc),'Semaforo'+(acc.length===3?'':': luce '+COLORI[acc[0]][0]+(acc.includes('*')?' lampeggiante':'')));
+const VIGILE={fronte:['5dec4c1e','r','Vigile di fronte, braccia aperte'],fianco:['1f358b92','v','Vigile di fianco, braccia aperte'],alto:['125f03bc','g','Vigile con un braccio alzato']};
+const vigile=p=>`<img class="vigile" src="quiz/fig/${VIGILE[p][0]}.jpeg" alt="${VIGILE[p][2]}">`;
+const coppia=(...p)=>`<div class="coppie">${p.map(x=>`<div>${vigile(x)}${semaforo(VIGILE[x][1])}</div>`).join('')}</div>`;
+// Come disegna(), con un semaforo giallo che lampeggia accanto a Sofia.
+const disegnaLampeggia=sin=>disegna(sin).replace(/<\/svg>$/,`<g transform="translate(222 202) scale(.24)">${lampade('g*')}</g></svg>`);
+const FIGURE={semaforo:()=>semaforo('rgv'),lampeggia:()=>semaforo('rgv'),vigile:()=>vigile('fronte'),vigileAlto:()=>vigile('alto'),stop:()=>segno.stop,tri:()=>segno.tri,inc:()=>disegna(false),svolta:()=>disegnaSvolta(),tre:()=>disegnaTre(['B','H','C'],true),tram:()=>disegnaTram()};
 const spento=h=>h.replace(/ id="\w+"/g,'').replace(/class="auto" role="button" tabindex="0"/g,'class="fermo"'); // disegno da guardare, non da toccare
 // Muove un veicolo lungo punti [x,y,gradi] a velocità costante, partendo da dove si trova.
 const DRITTO=[0,-300,0],GIRA=[[0,-78,0],[-14,-108,-45],[-50,-121,-90],[-240,-121,-90]];
@@ -52,7 +62,7 @@ async function precarica(){
   for(const f of new Set(tutti))try{const r=await fetch('media/'+f);if(r.ok)pronti[f]=URL.createObjectURL(await r.blob())}catch{return}
 }
 const attesa=ms=>new Promise(r=>{let t=ms;const i=setInterval(()=>{if(!inPausa&&(t-=100)<=0){clearInterval(i);r()}},100)});
-function zitto(){voce.pause();fineVoce?.()}
+function zitto(){voce.pause();sintesi?.cancel();fineVoce?.()}
 function suona(nome){
   zitto();
   return new Promise(r=>{
@@ -64,7 +74,9 @@ function suona(nome){
     if(!inPausa)voce.play().catch(e=>{if(e.name==='NotAllowedError')pausa(true)});
   });
 }
-function scrivi(chi,frase,sotto){$('testo').replaceChildren();if(chi){const b=document.createElement('b');b.textContent=chi;$('testo').append(b)}$('testo').append(frase||'');if(sotto){const t=document.createElement('small');t.lang='es';t.textContent=sotto;$('testo').append(t)}
+// k = parole chiave [[come è scritta nella frase, spagnolo], ...]: evidenziate nella frase e spiegate sotto
+const evidenzia=(t,k)=>k.reduce((h,[it])=>h.replace(esc(it),'<mark>$&</mark>'),esc(t));
+function scrivi(chi,frase,sotto,k){$('testo').replaceChildren();if(chi){const b=document.createElement('b');b.textContent=chi;$('testo').append(b)}if(k)$('testo').insertAdjacentHTML('beforeend',evidenzia(frase,k));else $('testo').append(frase||'');if(sotto){const t=document.createElement('small');t.lang='es';t.textContent=sotto;$('testo').append(t)}if(k)$('testo').insertAdjacentHTML('beforeend',`<span class="chiavi">${k.map(([it,es,base])=>parola(base||it,es)).join('')}</span>`);
   // Con un testo lungo il disegno si restringe: il testo non lo copre mai.
   const f=$('figura');f.style.height='';const h=$('testo').getBoundingClientRect().top-f.getBoundingClientRect().top-10;if(f.classList.contains('pieno')&&h<f.offsetHeight)f.style.height=h+'px'}
 const L=(it,es,l=lingua)=>l==='es'?es:it;
@@ -74,12 +86,12 @@ function scena(n){
   if(VIDEO.includes(n)){vid.src=file(n+'.mp4');vid.hidden=false;img.hidden=true;vid.play().catch(()=>{})}
   else{vid.pause();vid.hidden=true;img.hidden=false;img.classList.remove('lento');img.src=file(n+'.jpg');void img.offsetWidth;img.classList.add('lento')}
 }
-function figura(html,pieno){const f=$('figura');f.hidden=!html;f.innerHTML=html||'';f.style.height='';f.className=(pieno?'pieno ':'')+(html?.includes('0 0 200 200')?'segno':'')}
+function figura(html,pieno){const f=$('figura');f.hidden=!html;f.innerHTML=html||'';f.style.height='';f.className=(pieno?'pieno ':'')+(/^<svg[^>]*0 0 200 200/.test(html)?'segno':'')}
 function azioni(html='',classe=''){$('azioni').className=classe;$('azioni').innerHTML=html}
 const tocco=(els)=>new Promise(r=>{for(const e of els){const f=ev=>{if(ev.type==='keydown'&&!['Enter',' '].includes(ev.key))return;ev.preventDefault();r(e)};e.addEventListener('click',f);if(e.tagName!=='BUTTON')e.addEventListener('keydown',f)}});
 function pausa(si){
   inPausa=si;$('fermo').hidden=!si;$('fermo').innerHTML=`<p>${L('In pausa','En pausa')}</p><button class="b primo">${L('Continua','Continuar')}</button><a class="b" href="./">Menu</a>`;
-  if(si){voce.pause();musica.pause();vid.pause()}
+  if(si){voce.pause();sintesi?.cancel();musica.pause();vid.pause()}
   else{if(fineVoce)voce.play().catch(()=>{});if(musica.src)musica.play().catch(()=>{});if(!vid.hidden&&!vid.ended)vid.play().catch(()=>{})}
 }
 $('pausa').onclick=()=>pausa(true);$('fermo').onclick=e=>{if(!e.target.closest('a'))pausa(false)};
@@ -107,17 +119,28 @@ async function finche(domanda,sbaglio,regola){
   }
   return spiegata;
 }
+// Incrocio senza segnali: passa prima chi arriva da destra. sin: nel ripasso l'altra auto arriva da sinistra.
+const giocoDestra=(disegno,sin)=>async()=>{
+  figura(disegno(sin),true);dici('q1');
+  const r=await tocco([$('rossa'),$('blu')]),ok=r.id===(sin?'rossa':'blu');zitto();
+  r.parentNode.classList.add('fermo');
+  const rossa=()=>muovi('rossa',[DRITTO]),blu=()=>muovi('blu',[[sin?300:-300,0,0]]);
+  if(ok){(sin?rossa:blu)();await attesa(1300);(sin?blu:rossa)();await attesa(900)}
+  else{muovi('rossa',[[0,-72,0]],900);muovi('blu',[[sin?45:-26,0,0]],900);await attesa(900)}
+  return ok;
+};
 async function vf(k,sfondo=SFONDI.quiz){
   const q=DOMANDE[k];scena(sfondo);figura(FIGURE[q.f](),true);$('figura').classList.add('quiz');
-  $('figura').querySelector('svg').classList.add('fermo');
+  $('figura').firstChild.classList.add('fermo');$('testo').classList.toggle('lungo',q.t.length>90); // frasi lunghe: caratteri un po' più piccoli sui telefoni bassi
   azioni(`<div class="due" style="display:grid;gap:12px"><button class="b si">${icona.ok}Vero</button><button class="b no">${icona.ko}Falso</button></div><div class="due" style="display:grid;gap:12px"><button class="b piano">${L('Riascolta','En italiano')}</button><button class="b piano">En español</button></div>`);
   const [si,no,ancora,spagnolo]=$('azioni').querySelectorAll('button');
-  scrivi('',q.t,L('',q.es));suona(k);ancora.onclick=()=>suona(k);spagnolo.onclick=()=>{scrivi('',q.t,q.es);suona(k+'es')};
+  scrivi('',q.t,L('',q.es),q.k);suona(k);ancora.onclick=()=>suona(k);spagnolo.onclick=()=>{scrivi('',q.t,q.es,q.k);suona(k+'es')};
   const ok=(await tocco([si,no])===si)===q.vero;
   zitto();azioni();nota(ok);
   await dici(ok?'brava':'riprova',false);
   scrivi(L(q.vero?'È vero':'È falso',q.vero?'Vero = verdadero':'Falso = falso'),q.t,L('',q.es));
   await suona(k.replace('v','f')+(lingua==='es'?'es':''));
+  $('testo').classList.remove('lungo');
   return ok;
 }
 

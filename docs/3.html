@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<title>La strada di Sofia</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="description" content="Puntata 3: Rosso. Una serie dove decidi tu.">
+<meta property="og:title" content="La strada di Sofia">
+<meta property="og:description" content="Puntata 3: Rosso. Una serie dove decidi tu.">
+<meta property="og:image" content="https://avgolden1994-dot.github.io/la-strada-di-sofia/anteprima.jpg">
+<meta name="theme-color" content="#170a10">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Sofia">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icona-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;600;700&family=Yeseva+One&display=swap">
+<link rel="stylesheet" href="serie.css">
+</head>
+<body>
+<main>
+  <img id="img" alt="" src="media/t5b.jpg">
+  <video id="vid" muted playsinline hidden></video>
+  <div id="figura" hidden></div>
+  <div id="passi" hidden></div>
+  <div id="sotto"><p id="testo" aria-live="polite"></p><div id="azioni"></div></div>
+  <button id="pausa" aria-label="Pausa" hidden><svg viewBox="0 0 24 24" fill="#fff6ec"><path d="M5 3h5v18H5zM14 3h5v18h-5z"/></svg></button>
+  <div id="fermo" hidden></div>
+  <section id="inizio">
+    <h1>La strada di Sofia</h1>
+    <p>Puntata 3: Rosso</p>
+    <button class="b primo" id="continua" hidden>Continua</button>
+    <button class="b primo" id="it">Inizia</button>
+    <button class="b" id="es">Empezar con ayuda en español</button>
+    <a class="b piano" href="./">Menu</a>
+  </section>
+</main>
+<audio id="voce"></audio>
+<audio id="musica" loop></audio>
+<script src="comune.js"></script>
+<script src="motore.js"></script>
+<script src="domande.js"></script>
+<script>
+const PUNTATA=3;
+// Ogni voce: chi parla, sottotitolo italiano, sottotitolo spagnolo. Il file audio ha lo stesso nome.
+const T={...COMUNI,
+t0:[R,'È la stessa notte. Marco è sotto la finestra.','Es la misma noche. Marco está debajo de la ventana.'],
+t1:[D,'Vai via, Sofia! Porta la lettera con te.','¡Vete, Sofia! Llévate la carta.'],
+t2:[R,'Sofia scappa. Dietro di lei, due fari.','Sofia escapa. Detrás de ella, dos faros.'],
+t3:[R,"La luce è gialla, e c'è spazio per fermarsi.",'La luz está amarilla, y hay espacio para detenerse.'],
+q2:[R,'Freno o acceleratore?','¿Freno o acelerador?'],
+t4:[S,'Mamma mia! Sono passata troppo tardi!','¡Dios mío! ¡Pasé demasiado tarde!'],
+r7:[R,'Giallo: mi fermo, se posso. Rosso: mi fermo sempre. Verde: passo.','Amarillo: me detengo, si puedo. Rojo: me detengo siempre. Verde: paso.'],
+t5b:[R,'Adesso è rosso. Qualcuno batte sul vetro.','Ahora está en rojo. Alguien golpea el vidrio.'],
+t5:[M,'Apri! Dammi quella lettera!','¡Abre! ¡Dame esa carta!'],
+q7:[R,'Tocca il lucchetto.','Toca el candado.'],
+q8:[R,"È rosso: aspetta. Con il verde, premi l'acceleratore.",'Está en rojo: espera. Con el verde, pisa el acelerador.'],
+t6:[S,'Addio, Marco!','¡Adiós, Marco!'],
+t7:[R,"Il semaforo è verde. Ma c'è un vigile.",'El semáforo está en verde. Pero hay un policía de tránsito.'],
+q9:[R,'Chi comanda?','¿Quién manda?'],
+t8:[S,'Scusi! Guardavo solo il semaforo!','¡Disculpe! ¡Solo miraba el semáforo!'],
+q10:[R,'Ti fermi, o passi?','¿Te detienes, o pasas?'],
+r8:[R,'Comanda il vigile. Ogni posizione è come una luce.','Manda el policía (vigile). Cada posición es como una luz.'],
+t9:[S,'Il vigile ha fermato Marco!','¡El policía detuvo a Marco!'],
+t10:[R,'Il semaforo lampeggia. Da destra arriva Daniel.','El semáforo parpadea. Por la derecha viene Daniel.'],
+q1:[R,"Chi passa per primo? Tocca l'auto.",'¿Quién pasa primero? Toca el auto.'],
+t11:[S,'Daniel! Non ti avevo visto!','¡Daniel! ¡No te había visto!'],
+r9:[R,'Lampeggia, o è spento: passo piano. Da destra passa prima.','Parpadea, o está apagado: paso despacio. Primero pasa el de la derecha.'],
+t12:[R,'5 domande, e leggi la seconda pagina.','5 preguntas, y lees la segunda página.'],
+t13:[S,'«La casa di Lima è di Sofia. Lei non lo sa.»','«La casa de Lima es de Sofia. Ella no lo sabe.»'],
+t14:[S,"Trent'anni di bugie… per una casa!",'Treinta años de mentiras… ¡por una casa!'],
+t15:[M,'Quella casa è mia!','¡Esa casa es mía!'],
+t16:[R,'Marco vi ha trovati. E adesso accelera.','Marco los encontró. Y ahora acelera.'],
+fine3:[R,'Fine della terza puntata. Brava!','Fin del tercer capítulo. ¡Muy bien!']};
+const VIDEO=['t1','t2','t5','t6','t7','t9','t13','t14','t15','t16'],FOTO=['t0','t3','t4','t5b','t8','t10','t11','t12'],LABBRA=['t1','t5','t13','t14','t15'];
+const QUIZ=['v11','v12','v13','v14','v15'];
+const SFONDI={copertina:'t5b',quiz:'t12',ripasso:'t3',semaforo:'t3',vigile:'t8',vigileAlto:'t8',lampeggia:'t10'};
+const pedali=()=>{azioni('<button class="ped"><i></i>Freno</button><button class="ped"><i></i>'+L('Acceleratore','Acelerador')+'</button>','pedali');return[...$('azioni').children]};
+const treVigili=()=>figura(coppia('alto','fronte','fianco'),true);
+// Prove pratiche. Chi sbaglia vede cosa succede, ascolta la regola e riprova.
+const PROVE={
+semaforo:(ripasso,prima=!ripasso)=>finche(async()=>{
+    scena('t3');figura(semaforo('g'));
+    const [freno,gas]=pedali();dici(prima?'t3':'q2');prima=false;
+    const r=await tocco([freno,gas]);zitto();return r===freno;
+  },async()=>{scena('t4');await dici('t4');figura(semaforo('rgv'),true)},'r7'),
+// Rosso: si aspetta. Il verde arriva dopo la voce di Rosa e qualche secondo; poi non c'è fretta.
+verde:()=>finche(async()=>{
+    const luce=acc=>{figura(semaforo(acc));$('figura').classList.add('angolo')}; // in un angolo, per vedere anche Marco
+    scena('t5b');luce('r');
+    const [freno,gas]=pedali();let verde=false,finito=false;
+    dici('q8').then(()=>attesa(3500)).then(()=>{if(finito)return;verde=true;luce('v');nota(true);gas.classList.add('luce');scrivi(R,L('È verde!','¡Está en verde!'))});
+    while(await tocco([freno,gas])!==gas)nota(true);
+    finito=true;zitto();return verde;
+  },async()=>{scena('t4');await dici('t4');figura(semaforo('r'),true)},'r7'),
+comanda:()=>finche(async()=>{
+    figura();
+    azioni(`<div class="due scelte"><button class="b">${semaforo('v')}Semaforo</button><button class="b">${vigile('fronte')}Vigile</button></div>`);
+    const [luce,uomo]=$('azioni').querySelectorAll('button');dici('q9');
+    const r=await tocco([luce,uomo]);zitto();return r===uomo;
+  },async()=>{scena('t8');await dici('t8');treVigili()},'r8'),
+vigile:ripasso=>{
+  const pose=ripasso?['fianco','alto','fronte']:['fronte','fianco','alto'];let i=0;
+  return finche(async()=>{
+    for(;i<3;i++){
+      figura(vigile(pose[i]),true);
+      azioni(`<button class="b">${icona.mano}${L('Mi fermo','Me detengo')}</button><button class="b">${icona.via}${L('Passo','Paso')}</button>`);
+      const [fermo,passo]=$('azioni').children;dici('q10');
+      const r=await tocco([fermo,passo]);zitto();
+      if((r===passo)!==(pose[i]==='fianco'))return false;
+      azioni();if(i<2)nota(true);
+      figura(coppia(pose[i]),true);const [luce]=COLORI[VIGILE[pose[i]][1]],[,rossa]=COLORI[VIGILE[pose[i]][1]];
+      scrivi('',L(`Come la luce ${luce}`,`Como la luz ${rossa}`));await attesa(2200);
+    }
+    return true;
+  },async()=>{figura(coppia(pose[i]),true);scrivi();await attesa(900);treVigili()},'r8')},
+lampeggia:sin=>finche(giocoDestra(disegnaLampeggia,sin),async()=>{scena('t11');await dici('t11');figura(spento(disegnaLampeggia(sin)),true)},'r9')};
+PROVE.vigileAlto=PROVE.vigile;
+
+const CAPITOLI=[
+async function apertura(){
+  scena('t0');await dici('t0');await attesa(500);
+  scena('t1');await dici('t1');
+  scena('t2');await dici('t2');await attesa(600);
+},
+async function ilGiallo(){
+  if(!await PROVE.semaforo()){figura(semaforo('rgv'),true);await spiega('r7')}
+},
+async function marcoAlSemaforo(){
+  scena('t3');figura(semaforo('r'));await dici('t5b');
+  scena('t5');await dici('t5');
+  azioni(`<button class="tel" aria-label="${L('Blocca la portiera','Pon el seguro de la puerta')}">${icona.lucchetto}</button>`);
+  dici('q7');await tocco([$('azioni').firstChild]);zitto();azioni();nota(true);
+  await PROVE.verde();
+  scena('t6');await dici('t6');await attesa(1500);
+},
+async function ilVigile(){
+  scena('t7');figura(semaforo('v'));await dici('t7');figura();
+  const uno=await PROVE.comanda(),due=await PROVE.vigile();
+  if(!uno&&!due){treVigili();await spiega('r8')}
+  scena('t9');await dici('t9');await attesa(1200);
+},
+async function ilLampeggiante(){
+  scena('t10');figura(semaforo('g*'));await dici('t10');
+  if(!await PROVE.lampeggia()){figura(spento(disegnaLampeggia()),true);await spiega('r9')}
+},
+async function laSecondaPagina(){
+  scena('t12');await dici('t12');
+  await quiz();
+},
+async function finale(){
+  scena('t13');await dici('t13');await attesa(500);
+  scena('t14');await dici('t14');await attesa(600);
+  scena('t15');await dici('t15');await attesa(300);
+  scena('t16');await dici('t16');await attesa(1500);
+  azioni(`<ul class="regole"><li>${semaforo('g')}${L('Giallo: mi fermo, se posso','Amarillo: me detengo, si puedo')}</li><li>${vigile('fronte')}${L('Il vigile comanda più del semaforo','El policía manda más que el semáforo')}</li><li>${semaforo('g*')}${L('Lampeggia: passo piano, da destra passa prima','Parpadea: paso despacio, primero el de la derecha')}</li></ul><a class="b primo" href="quiz.html">${L('Quiz generale','Quiz general')}</a><button class="b piano">${L('Guarda di nuovo','Ver otra vez')}</button><a class="b piano" href="./">Menu</a>`);
+  mem.set('capitolo',0);dici('fine3');
+  await tocco([$('azioni').querySelector('button')]);zitto();azioni();scrivi();casa();
+}];
+casa();precarica();
+</script>
+</body>
+</html>

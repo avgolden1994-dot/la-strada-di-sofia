@@ -78,15 +78,7 @@ const QUIZ=['v1','v2','v3','v4','v5'];
 const SFONDI={copertina:'s10',quiz:'s24',ripasso:'s22',inc:'v16',stop:'s20',tri:'s23'};
 // Prove pratiche: chi guarda guida, nella storia e di nuovo nel ripasso.
 const PROVE={
-inc:sin=>finche(async()=>{
-    figura(disegna(sin),true);dici('q1');
-    const r=await tocco([$('rossa'),$('blu')]),ok=r.id===(sin?'rossa':'blu');zitto();
-    r.parentNode.classList.add('fermo');
-    const rossa=()=>muovi('rossa',[DRITTO]),blu=()=>muovi('blu',[[sin?300:-300,0,0]]);
-    if(ok){(sin?rossa:blu)();await attesa(1300);(sin?blu:rossa)();await attesa(900)}
-    else{muovi('rossa',[[0,-72,0]],900);muovi('blu',[[sin?45:-26,0,0]],900);await attesa(900)}
-    return ok;
-  },async()=>{scena('s17');await dici('w1');figura(disegna(sin),true);$('figura').firstChild.classList.add('fermo')},'r1'),
+inc:sin=>finche(giocoDestra(disegna,sin),async()=>{scena('s17');await dici('w1');figura(disegna(sin),true);$('figura').firstChild.classList.add('fermo')},'r1'),
 stop:()=>finche(async()=>{
     scena('s20');figura(segno.stop);
     azioni('<button class="ped"><i></i>Freno</button><button class="ped"><i></i>'+L('Acceleratore','Acelerador')+'</button>','pedali');

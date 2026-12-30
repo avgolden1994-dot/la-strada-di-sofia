@@ -14,6 +14,12 @@ main{position:relative;height:100%;max-width:calc(100vh*.6);margin:auto;overflow
 #testo{margin:0;text-align:center;text-wrap:balance}
 #testo b{display:block;font-size:15px;color:var(--oro)}
 #testo small{display:block;margin-top:8px;font-size:17px;font-weight:400;color:var(--oro)}
+mark{background:none;color:var(--oro);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
+.chiavi{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+.parola{padding:8px 12px;min-height:44px;border-radius:14px;background:#ffffff1f;font-size:16px;font-weight:400;line-height:1.25;text-align:left}
+.parola b{color:var(--oro)}
+#testo .chiavi{margin-top:12px}
+#testo .parola b{display:inline;font-size:inherit}
 #azioni{display:grid;gap:12px}
 .due{grid-template-columns:1fr 1fr}
 .b{min-height:68px;padding:12px 16px;border-radius:18px;background:var(--carta);color:#2a0d18;display:flex;align-items:center;justify-content:center;gap:12px;text-align:center}
@@ -23,9 +29,20 @@ main{position:relative;height:100%;max-width:calc(100vh*.6);margin:auto;overflow
 .si{background:var(--si);color:#fff;min-height:92px;font-size:25px}
 .no{background:var(--no);color:#fff;min-height:92px;font-size:25px}
 .luce{box-shadow:0 0 0 6px var(--oro)}
-#figura{position:absolute;inset:0 0 auto;height:56%;display:grid;place-items:center;padding:64px 18px 0}
+#figura{position:absolute;inset:0 0 auto;height:56%;display:grid;grid-template:minmax(0,1fr)/minmax(0,1fr);place-items:center;padding:64px 18px 0}
 #figura.segno{height:50%}#figura.quiz{height:44%}#figura.segno svg{width:min(66%,250px)}
 #figura svg{width:100%;height:100%;filter:none}
+#figura>.vigile{height:min(100%,300px);aspect-ratio:1;max-width:100%;object-fit:contain}
+.coppie .vigile{width:100%;aspect-ratio:1}
+#figura.angolo{height:36%;justify-items:start}#figura.angolo svg{width:130px}
+.vigile{border-radius:14px;background:#fff}
+.coppie{display:flex;justify-content:center;gap:12px;width:100%;height:100%}
+.coppie>div{flex:0 1 210px;display:grid;grid-template-rows:auto minmax(0,1fr);gap:12px;justify-items:center;align-content:center}
+.scelte{display:grid;gap:12px}
+.scelte .b{flex-direction:column;padding:12px 8px}
+.scelte .vigile,.scelte svg{width:min(100%,120px);height:120px;object-fit:contain}
+.lampeggia{animation:accendi 1.2s steps(1) infinite}
+@keyframes accendi{50%{fill:#3f3413}}
 .pieno{background:var(--notte)}
 #azioni.pedali{display:flex;justify-content:center;align-items:end;gap:34px}
 .ped{width:min(38%,150px);background:none;padding:0;display:grid;gap:8px;justify-items:center}
@@ -48,7 +65,7 @@ main{position:relative;height:100%;max-width:calc(100vh*.6);margin:auto;overflow
 #inizio p{margin:0 0 8px;text-align:center;font-weight:400}
 .regole{list-style:none;margin:0;padding:0;display:grid;gap:12px;font-size:19px}
 .regole li{display:grid;grid-template-columns:62px 1fr;gap:14px;align-items:center}
-.regole svg{width:62px;height:62px}
+.regole svg,.regole .vigile{width:62px;height:62px}
 .auto{cursor:pointer}
 .auto .anello{animation:lampo 1.4s ease-in-out infinite}
 @keyframes lampo{50%{opacity:.15}}
@@ -57,10 +74,11 @@ main{position:relative;height:100%;max-width:calc(100vh*.6);margin:auto;overflow
 #casa h1{margin:0 0 4px;font:400 44px/1 "Yeseva One",Georgia,serif;text-align:center;text-wrap:balance}
 #casa .due{display:grid;gap:12px}
 .scelta{border-radius:18px;overflow:hidden;background:#ffffff24;text-align:center;display:grid;grid-template-rows:1fr auto;font-size:18px;line-height:1.25}
-.scelta img{display:block;width:100%;height:clamp(110px,24vh,210px);object-fit:cover}
+.scelta img{display:block;width:100%;height:clamp(100px,17vh,180px);object-fit:cover;object-position:50% 30%}
 .scelta span{padding:10px 8px 12px}
 .scelta small,.b small{display:block;font-size:15px;font-weight:400}
 .scelta small{color:var(--oro)}
 .lingua button[aria-pressed=true]{background:var(--oro);color:#2a0d18}
+@media(max-height:700px){#testo.lungo{font-size:17px}#testo.lungo small{font-size:15px;margin-top:6px}.lungo .chiavi{gap:6px}.lungo .parola{min-height:30px;padding:4px 9px;font-size:14px}}
 @media(max-height:640px){body{font-size:18px}.si,.no{min-height:72px}#inizio h1{font-size:40px}#casa h1{font-size:34px}}
 @media(prefers-reduced-motion:reduce){#img.lento,#chiavi,.tel,.anello{animation:none!important}}

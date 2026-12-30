@@ -155,9 +155,9 @@ async function finale(){
   scena('p16');await dici('p16');await attesa(500);
   scena('p17');await dici('p17');await attesa(500);
   scena('p18');await dici('p18');await attesa(2500);
-  azioni(`<ul class="regole"><li>${spento(disegnaSvolta())}${L('Giro a sinistra: aspetto chi arriva di fronte','Giro a la izquierda: espero al que viene de frente')}</li><li>${spento(disegnaTre(['1','2','3']))}${L('Passa prima chi ha la destra libera','Pasa primero el que tiene la derecha libre')}</li><li>${spento(disegnaTram())}${L('Passa prima il tram','Pasa primero el tranvía')}</li></ul><a class="b primo" href="./">Menu</a><button class="b piano">${L('Guarda di nuovo','Ver otra vez')}</button>`);
+  azioni(`<ul class="regole"><li>${spento(disegnaSvolta())}${L('Giro a sinistra: aspetto chi arriva di fronte','Giro a la izquierda: espero al que viene de frente')}</li><li>${spento(disegnaTre(['1','2','3']))}${L('Passa prima chi ha la destra libera','Pasa primero el que tiene la derecha libre')}</li><li>${spento(disegnaTram())}${L('Passa prima il tram','Pasa primero el tranvía')}</li></ul><a class="b primo" href="3.html">${L('Puntata 3: Rosso','Capítulo 3: Rojo')}</a><button class="b piano">${L('Guarda di nuovo','Ver otra vez')}</button><a class="b piano" href="./">Menu</a>`);
   mem.set('capitolo',0);dici('fine2');
-  await tocco([$('azioni').lastChild]);zitto();azioni();scrivi();casa();
+  await tocco([$('azioni').querySelector('button')]);zitto();azioni();scrivi();casa();
 }];
 casa();precarica();
 </script>

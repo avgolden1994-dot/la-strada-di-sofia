@@ -12,10 +12,6 @@
 .testata{display:flex;justify-content:center;align-items:center;gap:16px}
 .testata>div{display:grid;gap:6px}
 #foglio .testata .fig{height:86px;flex:0 1 auto;padding:5px}
-mark{background:none;color:var(--oro);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
-.chiavi{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
-.parola{padding:8px 12px;min-height:44px;border-radius:14px;background:#ffffff1f;font-size:16px;font-weight:400;line-height:1.25;text-align:left}
-.parola b{color:var(--oro)}
 .esito{justify-self:center;display:flex;align-items:center;gap:10px;padding:8px 18px;border-radius:16px;font-size:22px}
 .esito svg{width:28px;height:28px;flex:none}
 .esito.ok{background:var(--si)}.esito.ko{background:var(--no)}

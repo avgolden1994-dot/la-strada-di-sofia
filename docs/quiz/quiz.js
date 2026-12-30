@@ -4,27 +4,10 @@ let lingua=mem.get('lingua','it',''),TEMI,PAROLE,DOMANDE,PER,inPausa=false,recen
 const L=(it,es)=>lingua==='es'?es:it;
 // Memoria: viste {n: 1 giusta | 0 sbagliata}, errori [n], parole {italiano: [volte vista, volte giusta]}, giro = quello in corso
 const S={viste:{},errori:[],parole:{},giro:null,...mem.get('quiz',{},'')},salva=()=>mem.set('quiz',S,'');
-const esc=t=>t.replace(/[&<>"]/g,c=>`&#${c.charCodeAt()};`);
 const mescola=a=>{a=[...a];for(let i=a.length;i>1;){const j=Math.random()*i--|0;[a[i],a[j]]=[a[j],a[i]]}return a};
 const img=f=>f?`<img class="fig" alt="Figura della domanda" src="quiz/fig/${f}.jpeg">`:'';
 
-// ---- voce ----
-const sintesi=window.speechSynthesis;
-const vociDi=l=>sintesi.getVoices().filter(v=>v.lang.slice(0,2)===l);
-function parla(...frasi){
-  if(!sintesi)return;
-  sintesi.cancel();
-  for(const [t,l] of frasi){
-    const u=new SpeechSynthesisUtterance(t.replace(/\(.*?\)/g,'')),v=vociDi(l);
-    if(!v.length&&sintesi.getVoices().length)continue; // senza una voce in quella lingua meglio il silenzio che la pronuncia sbagliata
-    u.lang=l==='es'?'es-US':'it-IT';u.rate=.9;
-    const scelta=['es-PE','es-419','es-US','es-MX'].map(x=>v.find(y=>y.lang.replace('_','-')===x)).find(Boolean)||v[0];
-    if(scelta)u.voice=scelta;
-    sintesi.speak(u);
-  }
-}
 const zitto=()=>sintesi?.cancel();
-sintesi?.getVoices(); // alcuni telefoni caricano l'elenco solo dopo la prima richiesta
 
 // ---- parole chiave ----
 const forma=i=>PAROLE[i].rx??=new RegExp(`(^|[^\\wàèéìòù])(${PAROLE[i][2]})(?![\\wàèéìòù])`,'gi');
@@ -42,8 +25,7 @@ function chiavi(t){
   return p.filter(x=>scelte.includes(x.i));
 }
 const segnato=(t,p)=>{let o='',k=0;for(const {a,b} of p){o+=esc(t.slice(k,a))+`<mark>${esc(t.slice(a,b))}</mark>`;k=b}return o+esc(t.slice(k))};
-const bottoni=p=>`<div class="chiavi">${[...new Set(p.map(x=>x.i))].map(i=>`<button class="parola" data-i="${i}"><b>${esc(PAROLE[i][0])}</b> = ${esc(PAROLE[i][1])}</button>`).join('')}</div>`;
-document.addEventListener('click',e=>{const b=e.target.closest('.parola');if(b){const [it,es]=PAROLE[b.dataset.i];parla([it,'it'],[es,'es'])}});
+const bottoni=p=>`<div class="chiavi">${[...new Set(p.map(x=>x.i))].map(i=>parola(...PAROLE[i])).join('')}</div>`;
 
 // ---- schermate ----
 let scaduto;
