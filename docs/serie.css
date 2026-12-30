@@ -59,7 +59,8 @@ main{position:relative;height:100%;max-width:calc(100vh*.6);margin:auto;overflow
 .scelta{border-radius:18px;overflow:hidden;background:#ffffff24;text-align:center;display:grid;grid-template-rows:1fr auto;font-size:18px;line-height:1.25}
 .scelta img{display:block;width:100%;height:clamp(110px,24vh,210px);object-fit:cover}
 .scelta span{padding:10px 8px 12px}
-.scelta small{display:block;font-size:15px;font-weight:400;color:var(--oro)}
+.scelta small,.b small{display:block;font-size:15px;font-weight:400}
+.scelta small{color:var(--oro)}
 .lingua button[aria-pressed=true]{background:var(--oro);color:#2a0d18}
 @media(max-height:640px){body{font-size:18px}.si,.no{min-height:72px}#inizio h1{font-size:40px}#casa h1{font-size:34px}}
 @media(prefers-reduced-motion:reduce){#img.lento,#chiavi,.tel,.anello{animation:none!important}}

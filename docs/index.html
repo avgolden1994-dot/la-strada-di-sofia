@@ -27,20 +27,21 @@
       <a class="scelta" href="1.html"><img src="media/s10.jpg" alt=""><span><small>Puntata 1</small>L'auto blu</span></a>
       <a class="scelta" href="2.html"><img src="media/p4.jpg" alt=""><span><small>Puntata 2</small>Il fratello</span></a>
     </div>
+    <a class="b" href="quiz.html"><span>Quiz generale<small>7.147 domande ufficiali · italiano y español</small></span></a>
     <div class="due lingua"><button class="b piano" data-l="it">Italiano</button><button class="b piano" data-l="es">Ayuda en español</button></div>
   </nav>
 </main>
+<script src="comune.js"></script>
 <script>
-// Il menu: «Continua» riprende da dove eri, oppure si sceglie. La memoria è quella scritta da motore.js.
+// Il menu: «Continua» riprende da dove eri, oppure si sceglie. La memoria è quella scritta dalle puntate.
 const TITOLI={1:"L'auto blu",2:'Il fratello'};
-const leggi=(k,d)=>{try{return JSON.parse(localStorage.getItem('sofia'+k))??d}catch{return d}};
 function mostra(){
-  const es=leggi('-lingua','it')==='es',iniziata=p=>leggi(p+'-capitolo',0)>0,finita=p=>leggi(p+'-errori',null)&&!iniziata(p),u=leggi('-ultima',1);
-  const p=finita(u)?Object.keys(TITOLI).find(n=>!finita(n))||1:u,b=document.getElementById('continua');
-  b.href=p+'.html#vai';b.textContent=`${iniziata(p)||p>1?es?'Continuar':'Continua':es?'Empezar':'Inizia'}: ${es?'capítulo':'puntata'} ${p}`;
+  const es=mem.get('lingua','it','')==='es',L=(i,e)=>es?e:i,iniziata=p=>mem.get('capitolo',0,p)>0,finita=p=>mem.get('errori',null,p)&&!iniziata(p),u=mem.get('ultima',1,'');
+  const p=finita(u)?Object.keys(TITOLI).find(n=>!finita(n)):u,b=$('continua');
+  b.href=p?p+'.html#vai':'quiz.html';b.textContent=!p?L('Continua: quiz generale','Continuar: quiz general'):`${iniziata(p)||p>1?L('Continua','Continuar'):L('Inizia','Empezar')}: ${L('puntata','capítulo')} ${p}`;
   for(const t of document.querySelectorAll('[data-l]'))t.setAttribute('aria-pressed',(t.dataset.l==='es')===es);
 }
-for(const t of document.querySelectorAll('[data-l]'))t.onclick=()=>{try{localStorage.setItem('sofia-lingua',JSON.stringify(t.dataset.l))}catch{}mostra()};
+for(const t of document.querySelectorAll('[data-l]'))t.onclick=()=>{mem.set('lingua',t.dataset.l,'');mostra()};
 addEventListener('pageshow',mostra);
 </script>
 </body>

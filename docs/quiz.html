@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<title>Quiz generale - La strada di Sofia</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="description" content="Quiz generale della patente B, in italiano e spagnolo.">
+<meta property="og:title" content="La strada di Sofia">
+<meta property="og:description" content="Quiz generale della patente B, in italiano e spagnolo.">
+<meta property="og:image" content="https://avgolden1994-dot.github.io/la-strada-di-sofia/anteprima.jpg">
+<meta name="theme-color" content="#170a10">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Sofia">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icona-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;600;700&family=Yeseva+One&display=swap">
+<link rel="stylesheet" href="serie.css">
+<link rel="stylesheet" href="quiz/quiz.css">
+</head>
+<body>
+<main>
+  <nav id="casa"></nav>
+  <section id="gioco" hidden>
+    <header><div id="passi"></div><b id="tempo" role="timer"></b><button id="pausa" aria-label="Pausa"><svg viewBox="0 0 24 24" fill="#fff6ec"><path d="M5 3h5v18H5zM14 3h5v18h-5z"/></svg></button></header>
+    <div id="foglio" aria-live="polite"></div>
+    <div id="azioni"></div>
+  </section>
+  <div id="fermo" hidden></div>
+</main>
+<script src="comune.js"></script>
+<script src="quiz/quiz.js"></script>
+</body>
+</html>

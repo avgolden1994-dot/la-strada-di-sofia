@@ -1,0 +1,32 @@
+#gioco{position:absolute;inset:0;display:flex;flex-direction:column;background:linear-gradient(#170a10,#3a0a18)}
+#gioco header{flex:none;display:flex;align-items:center;gap:12px;padding:12px 12px 8px 18px}
+#gioco #passi{position:static;flex:1;font-size:17px;color:var(--oro)}
+#gioco #passi i.no{background:#e4574c;min-height:0}
+#gioco #pausa{position:static;flex:none}
+#tempo{font-variant-numeric:tabular-nums}
+#foglio{flex:1;overflow-y:auto;padding:4px 18px 26px;-webkit-mask-image:linear-gradient(#000 calc(100% - 26px),transparent);mask-image:linear-gradient(#000 calc(100% - 26px),transparent);display:grid;align-content:safe center;gap:12px;text-align:center}
+#foglio p{margin:0;text-wrap:pretty}
+#foglio .es{font-size:17px;font-weight:400;color:var(--oro)}
+.fig{justify-self:center;height:clamp(110px,23vh,210px);max-width:100%;object-fit:contain;background:#fff;border-radius:16px;padding:8px}
+.bassa .fig{height:92px}
+.testata{display:flex;justify-content:center;align-items:center;gap:16px}
+.testata>div{display:grid;gap:6px}
+#foglio .testata .fig{height:86px;flex:0 1 auto;padding:5px}
+mark{background:none;color:var(--oro);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
+.chiavi{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+.parola{padding:8px 12px;min-height:44px;border-radius:14px;background:#ffffff1f;font-size:16px;font-weight:400;line-height:1.25;text-align:left}
+.parola b{color:var(--oro)}
+.esito{justify-self:center;display:flex;align-items:center;gap:10px;padding:8px 18px;border-radius:16px;font-size:22px}
+.esito svg{width:28px;height:28px;flex:none}
+.esito.ok{background:var(--si)}.esito.ko{background:var(--no)}
+.invece{padding:12px 14px;border-radius:16px;background:#1f7a4d66;display:grid;gap:6px}
+.grande{font:400 40px/1.1 "Yeseva One",Georgia,serif}
+#gioco #azioni{flex:none;padding:10px 18px 18px}
+#gioco .si,#gioco .no{min-height:78px}
+#azioni .due{display:grid;gap:12px}
+#casa small.fonte{display:block;text-align:center;font-weight:400;font-size:14px;opacity:.75}
+#casa p{margin:0;text-align:center;font-weight:400}
+.tema{display:grid;grid-template-columns:56px 1fr;gap:14px;align-items:center;text-align:left;padding:10px 14px;border-radius:18px;background:#ffffff24;line-height:1.25;flex:none}
+.tema img{width:56px;height:56px;object-fit:contain;background:#fff;border-radius:10px;padding:4px}
+.tema small{display:block;font-size:15px;font-weight:400;color:var(--oro)}
+@media(max-height:640px){.fig{height:104px}#gioco .si,#gioco .no{min-height:62px}#gioco #azioni{gap:8px;padding:8px 18px 12px}.grande{font-size:34px}}
