@@ -55,7 +55,7 @@ function passi(g){
 }
 async function chiedi(q,esame){
   const p=esame?[]:chiavi(q.t);
-  for(const i of new Set(p.map(x=>x.i))){(S.parole[PAROLE[i][0]]??=[0,0])[0]++;recenti.push({i,t:q.t,p})}
+  for(const i of new Set(p.map(x=>x.i))){(S.parole[PAROLE[i][0]]??=[0,0])[0]++;if(q.vero)recenti.push({i,t:q.t,p})}
   const testo=conEs=>foglio(`${img(q.fig)}<p>${segnato(q.t,p)}</p>${conEs?`<p class="es" lang="es">${esc(q.es)}</p>`:''}${esame?'':bottoni(p)}`);
   $('gioco').classList.toggle('bassa',q.t.length>150);
   testo(!esame&&lingua==='es');if(!esame)parla([q.t,'it']);
@@ -144,9 +144,9 @@ async function giroParole(){
   const g={tipo:'parole',i:0,ris:[],coda:mescola(PAROLE.keys()).filter(i=>nota3(i)[1]<3&&PAROLE[i][3]).sort((a,b)=>nota3(b)[0]-nota3(a)[0]||PAROLE[b][3]-PAROLE[a][3]).slice(0,30)};
   g.coda=mescola(g.coda).slice(0,10);
   for(const i of g.coda){
-    // la frase d'esempio: la più corta tra alcune domande che contengono la parola
-    const frasi=mescola(DOMANDE).slice(0,3000).map(q=>q.t).sort((a,b)=>a.length-b.length);let esempio;
-    for(const t of [...frasi,...DOMANDE.map(q=>q.t)]){forma(i).lastIndex=0;if(forma(i).test(t)){const p=cerca(t);if(p.some(x=>x.i===i)){esempio={i,t,p};break}}}
+    // la frase d'esempio è sempre una frase vera: la più corta tra alcune che contengono la parola
+    const frasi=mescola(DOMANDE.filter(q=>q.vero)).slice(0,2000).map(q=>q.t).sort((a,b)=>a.length-b.length);let esempio;
+    for(const t of [...frasi,...DOMANDE.filter(q=>q.vero).map(q=>q.t)]){forma(i).lastIndex=0;if(forma(i).test(t)){const p=cerca(t);if(p.some(x=>x.i===i)){esempio={i,t,p};break}}}
     passi(g);g.ris.push(await chiediParola(esempio));g.i++;
   }
   passi(g);const giuste=g.ris.filter(Boolean).length;
