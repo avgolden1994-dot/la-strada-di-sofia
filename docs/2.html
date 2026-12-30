@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<title>La strada di Sofia</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="description" content="Puntata 2: Il fratello. Una serie dove decidi tu.">
+<meta property="og:title" content="La strada di Sofia">
+<meta property="og:description" content="Puntata 2: Il fratello. Una serie dove decidi tu.">
+<meta property="og:image" content="https://avgolden1994-dot.github.io/la-strada-di-sofia/anteprima.jpg">
+<meta name="theme-color" content="#170a10">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Sofia">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icona-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;600;700&family=Yeseva+One&display=swap">
+<link rel="stylesheet" href="serie.css">
+</head>
+<body>
+<main>
+  <img id="img" alt="" src="media/p4.jpg">
+  <video id="vid" muted playsinline hidden></video>
+  <div id="figura" hidden></div>
+  <div id="passi" hidden></div>
+  <div id="sotto"><p id="testo" aria-live="polite"></p><div id="azioni"></div></div>
+  <button id="pausa" aria-label="Pausa" hidden><svg viewBox="0 0 24 24" fill="#fff6ec"><path d="M5 3h5v18H5zM14 3h5v18h-5z"/></svg></button>
+  <div id="fermo" hidden></div>
+  <section id="inizio">
+    <h1>La strada di Sofia</h1>
+    <p>Puntata 2: Il fratello</p>
+    <button class="b primo" id="continua" hidden>Continua</button>
+    <button class="b primo" id="it">Inizia</button>
+    <button class="b" id="es">Empezar con ayuda en español</button>
+    <a class="b piano" href="./">Menu</a>
+  </section>
+</main>
+<audio id="voce"></audio>
+<audio id="musica" loop></audio>
+<script src="motore.js"></script>
+<script src="domande.js"></script>
+<script>
+const PUNTATA=2;
+// Ogni voce: chi parla, sottotitolo italiano, sottotitolo spagnolo. Il file audio ha lo stesso nome.
+const T={...COMUNI,
+p0:[R,'La sera dopo… Daniel torna da Sofia.','La noche siguiente… Daniel vuelve a buscar a Sofia.'],
+p1:[D,'Guarda questa foto. Siamo noi due, a Lima.','Mira esta foto. Somos nosotros dos, en Lima.'],
+p2:[S,'Quella bambina… sono io.','Esa niña… soy yo.'],
+p3:[S,"Daniel… ti ho pianto per trent'anni.",'Daniel… te lloré treinta años.'],
+p4:[D,"Vieni con me. A casa c'è una lettera.",'Ven conmigo. En casa hay una carta.'],
+p5:[R,'Daniel è già passato. Ma tu hai lo STOP.','Daniel ya pasó. Pero tú tienes el STOP.'],
+q2:[R,'Freno o acceleratore?','¿Freno o acelerador?'],
+p6:[S,'Mamma mia! Un furgone!','¡Dios mío! ¡Una camioneta!'],
+r2:[R,'STOP: mi fermo sempre. Arrestarsi = fermarsi.','STOP: me detengo siempre. «Arrestarsi» = detenerse.'],
+p7:[R,"Devi girare a sinistra. Di fronte arriva un'auto bianca.",'Debes girar a la izquierda. De frente viene un auto blanco.'],
+q1:[R,"Chi passa per primo? Tocca l'auto.",'¿Quién pasa primero? Toca el auto.'],
+p8:[S,'Era vicinissima!','¡Estaba cerquísima!'],
+r4:[R,'Giro a sinistra: aspetto chi arriva di fronte. Svoltare = girare.','Giro a la izquierda: espero al que viene de frente. «Svoltare» = girar.'],
+p9:[R,'Siete in tre, senza segnali. Passa per primo chi ha la destra libera.','Son tres, sin señales. Pasa primero el que tiene la derecha libre.'],
+q5:[R,'Tocca i veicoli in ordine. Chi passa per primo?','Toca los vehículos en orden. ¿Quién pasa primero?'],
+r5:[R,'Passa prima chi ha la destra libera: 1, 2, 3.','Pasa primero el que tiene la derecha libre: 1, 2, 3.'],
+p11:[R,'Da sinistra arriva un tram. Va sulle rotaie.','Por la izquierda viene un tranvía. Va sobre rieles.'],
+q6:[R,'Chi passa per primo? Tocca il disegno.','¿Quién pasa primero? Toca el dibujo.'],
+p12:[S,'Il tram!','¡El tranvía!'],
+r6:[R,'Il tram passa prima, anche da sinistra. Veicoli su rotaie = tram e treni.','El tranvía pasa primero, aunque venga por la izquierda. «Veicoli su rotaie» = tranvías y trenes.'],
+p13:[D,"Questa lettera l'ha scritta Marco.",'Esta carta la escribió Marco.'],
+p14:[M,'Sofia! Non aprire quella lettera!','¡Sofia! ¡No abras esa carta!'],
+p14b:[R,'Chiudi la chiamata.','Termina la llamada.'],
+p15:[R,'5 domande, e apriamo la lettera.','5 preguntas, y abrimos la carta.'],
+p16:[S,'«Daniel è vivo. Sofia non deve saperlo.»','«Daniel está vivo. Sofia no debe saberlo.»'],
+p17:[D,'Marco sapeva che ero vivo. Da sempre.','Marco sabía que yo estaba vivo. Desde siempre.'],
+p18:[R,"Ma sotto la finestra, al buio… c'è Marco.",'Pero debajo de la ventana, en la oscuridad… está Marco.'],
+fine2:[R,'Fine della seconda puntata. Brava!','Fin del segundo capítulo. ¡Muy bien!']};
+const VIDEO=['p1','p3','p5','p7','p7b','p11b','p14','p16','p17','p18'],FOTO=['p0','p2','p4','p6','p8','p9','p11','p12','p13','p15'],LABBRA=['p1','p3','p14','p16','p17'];
+const QUIZ=['v6','v7','v8','v9','v10'];
+const SFONDI={copertina:'p4',quiz:'p15',ripasso:'p11',svolta:'p7',tre:'p9',tram:'p11'};
+const guarda=disegno=>figura(spento(disegno),true);
+// Prove pratiche. Chi sbaglia vede cosa succede, ascolta la regola e riprova.
+const PROVE={
+stop:()=>finche(async()=>{
+    scena('p5');figura(segno.stop);
+    azioni('<button class="ped"><i></i>Freno</button><button class="ped"><i></i>'+L('Acceleratore','Acelerador')+'</button>','pedali');
+    dici('q2');const [freno,gas]=$('azioni').children,r=await tocco([freno,gas]);zitto();return r===freno;
+  },async()=>{scena('p6');await dici('p6');figura(segno.stop,true)},'r2'),
+svolta:altra=>finche(async()=>{
+    figura(disegnaSvolta(altra),true);dici('q1');
+    const r=await tocco([$('rossa'),$('bianca')]),ok=r.id===(altra?'rossa':'bianca');zitto();
+    r.parentNode.classList.add('fermo');
+    const rossa=()=>muovi('rossa',altra?[DRITTO]:GIRA),bianca=()=>muovi('bianca',(altra?GIRA:[DRITTO]).map(([x,y,g])=>[-x,-y,g]));
+    if(ok){(altra?rossa:bianca)();await attesa(1300);(altra?bianca:rossa)();await attesa(1500)}
+    else{muovi('rossa',altra?[[0,-66,0]]:GIRA.slice(0,1),900);muovi('bianca',altra?[[0,66,0]]:[[0,58,0]],900);await attesa(1000)}
+    return ok;
+  },async()=>{scena('p8');await dici('p8');guarda(disegnaSvolta(altra))},'r4'),
+tre:()=>finche(async()=>{
+    figura(disegnaTre(),true);dici('q5');
+    const ordine=['B','H','C'],mosse={B:[[-330,0,0]],H:[[0,-92,0],[-16,-116,-45],[-46,-129,-90],[-250,-129,-90]],C:[[330,0,0]]};
+    for(const [i,giusto] of ordine.entries()){
+      const r=await tocco(ordine.slice(i).map($));zitto();
+      if(r.id!==giusto){r.parentNode.classList.add('fermo');muovi(r.id,[r.id==='H'?[0,-50,0]:[r.id==='B'?-60:60,0,0]],700);await attesa(900);return false}
+      r.classList.add('fermo');muovi(giusto,mosse[giusto]);
+      if(i<2){nota(true);scrivi(R,L('E adesso?','¿Y ahora?'))}
+    }
+    await attesa(1500);return true;
+  },async()=>guarda(disegnaTre(['1','2','3'])),'r5'),
+tram:destra=>finche(async()=>{
+    figura(disegnaTram(destra),true);dici('q6');
+    const r=await tocco([$('rossa'),$('tram')]),ok=r.id==='tram';zitto();
+    r.parentNode.classList.add('fermo');
+    if(ok){muovi('tram',[[destra?-340:340,0,0]]);await attesa(1400);muovi('rossa',[DRITTO]);await attesa(1200)}
+    else{muovi('rossa',[[0,-64,0]],900);muovi('tram',[[destra?-30:30,0,0]],900);await attesa(1000)}
+    return ok;
+  },async()=>{scena('p12');await dici('p12');guarda(disegnaTram(destra))},'r6')};
+
+const CAPITOLI=[
+async function apertura(){
+  scena('p0');await dici('p0');
+  scena('p1');await dici('p1');
+  scena('p2');await dici('p2');await attesa(600);
+  scena('p3');await dici('p3');
+  scena('p4');await dici('p4');
+},
+async function stop(){
+  scena('p5');await dici('p5');
+  const gia=await PROVE.stop();
+  if(!gia){figura(segno.stop,true);await spiega('r2')}
+},
+async function svolta(){
+  scena('p7');await dici('p7');
+  const gia=await PROVE.svolta();
+  scrivi();scena('p7b');await attesa(3600);
+  if(!gia){guarda(disegnaSvolta());await spiega('r4')}
+},
+async function inTre(){
+  scena('p9');await dici('p9');
+  const gia=await PROVE.tre();
+  if(!gia){guarda(disegnaTre(['1','2','3']));await spiega('r5')}
+},
+async function arrivaIlTram(){
+  scena('p11');await dici('p11');
+  const gia=await PROVE.tram();
+  scrivi();scena('p11b');await attesa(4600);
+  if(!gia){guarda(disegnaTram());await spiega('r6')}
+},
+async function laLettera(){
+  scena('p13');await dici('p13');
+  scena('p14');await dici('p14');
+  azioni(`<button class="tel" aria-label="Chiudi la chiamata di Marco">${icona.tel}</button>`);
+  dici('p14b');await tocco([$('azioni').firstChild]);zitto();azioni();nota(true);
+  scena('p15');await dici('p15');
+  await quiz();
+},
+async function finale(){
+  scena('p16');await dici('p16');await attesa(500);
+  scena('p17');await dici('p17');await attesa(500);
+  scena('p18');await dici('p18');await attesa(2500);
+  azioni(`<ul class="regole"><li>${spento(disegnaSvolta())}${L('Giro a sinistra: aspetto chi arriva di fronte','Giro a la izquierda: espero al que viene de frente')}</li><li>${spento(disegnaTre(['1','2','3']))}${L('Passa prima chi ha la destra libera','Pasa primero el que tiene la derecha libre')}</li><li>${spento(disegnaTram())}${L('Passa prima il tram','Pasa primero el tranvía')}</li></ul><a class="b primo" href="./">Menu</a><button class="b piano">${L('Guarda di nuovo','Ver otra vez')}</button>`);
+  mem.set('capitolo',0);dici('fine2');
+  await tocco([$('azioni').lastChild]);zitto();azioni();scrivi();casa();
+}];
+casa();precarica();
+</script>
+</body>
+</html>

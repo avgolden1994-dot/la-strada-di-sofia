@@ -5,9 +5,9 @@
 <title>La strada di Sofia</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<meta name="description" content="Puntata 1: L'auto blu. Una serie dove decidi tu.">
+<meta name="description" content="Una serie dove decidi tu, per la patente.">
 <meta property="og:title" content="La strada di Sofia">
-<meta property="og:description" content="Puntata 1: L'auto blu. Una serie dove decidi tu.">
+<meta property="og:description" content="Una serie dove decidi tu, per la patente.">
 <meta property="og:image" content="https://avgolden1994-dot.github.io/la-strada-di-sofia/anteprima.jpg">
 <meta name="theme-color" content="#170a10">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -16,330 +16,32 @@
 <link rel="icon" href="icona-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;600;700&family=Yeseva+One&display=swap">
-<style>
-:root{color-scheme:dark;--notte:#170a10;--vino:#7d1230;--rosso:#c8102e;--oro:#ffd9a0;--carta:#fff6ec;--si:#1f7a4d;--no:#b3261e}
-*{box-sizing:border-box;min-width:0}
-html,body{height:100%}
-body{margin:0;background:var(--notte);color:var(--carta);font:600 20px/1.35 Lexend,Verdana,sans-serif;overflow:hidden}
-button{font:inherit;color:inherit;border:0;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
-button:focus-visible,[role=button]:focus-visible{outline:4px solid var(--oro);outline-offset:3px}
-[hidden]{display:none!important}
-main{position:relative;height:100%;max-width:calc(100vh*.6);margin:auto;overflow:hidden;background:#000}
-#img,#vid{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-#img.lento{animation:zoom 14s ease-out both}
-@keyframes zoom{to{transform:scale(1.09)}}
-#sotto{position:absolute;inset:auto 0 0;padding:90px 18px 22px;display:grid;gap:14px;background:linear-gradient(transparent,#170a10e6 38%,#170a10)}
-#testo{margin:0;text-align:center;text-wrap:balance}
-#testo b{display:block;font-size:15px;color:var(--oro)}
-#testo small{display:block;margin-top:8px;font-size:17px;font-weight:400;color:var(--oro)}
-#azioni{display:grid;gap:12px}
-.due{grid-template-columns:1fr 1fr}
-.b{min-height:68px;padding:12px 16px;border-radius:18px;background:var(--carta);color:#2a0d18;display:flex;align-items:center;justify-content:center;gap:12px;text-align:center}
-.b svg{flex:none;width:34px;height:34px}
-.primo{background:var(--rosso);color:#fff}
-.piano{min-height:52px;background:#ffffff24;color:var(--carta);font-size:17px}
-.si{background:var(--si);color:#fff;min-height:92px;font-size:25px}
-.no{background:var(--no);color:#fff;min-height:92px;font-size:25px}
-.luce{box-shadow:0 0 0 6px var(--oro)}
-#figura{position:absolute;inset:0 0 auto;height:56%;display:grid;place-items:center;padding:64px 18px 0}
-#figura.segno{height:50%}#figura.quiz{height:44%}#figura.segno svg{width:min(66%,250px)}
-#figura svg{width:100%;height:100%;filter:none}
-.pieno{background:var(--notte)}
-#azioni.pedali{display:flex;justify-content:center;align-items:end;gap:34px}
-.ped{width:min(38%,150px);background:none;padding:0;display:grid;gap:8px;justify-items:center}
-.ped i{display:block;width:100%;height:104px;border-radius:14px;background:repeating-linear-gradient(#4b4f57 0 10px,#24262b 10px 18px);border:5px solid #b9bfc9;box-shadow:0 8px 0 #6d727c}
-.ped:last-child i{width:62%;height:128px}
-.ped:active i{transform:translateY(7px);box-shadow:0 1px 0 #6d727c}
-#chiavi{position:absolute;left:50%;top:60%;width:170px;height:170px;margin:-85px;border-radius:50%;background:#ffd9a01f;border:5px solid var(--oro);animation:batti 1.4s ease-in-out infinite}
-@keyframes batti{50%{transform:scale(1.13)}}
-.tel{justify-self:center;width:104px;height:104px;border-radius:50%;background:var(--no);display:grid;place-items:center;animation:batti 1.4s ease-in-out infinite}
-.tel svg{width:52px;height:52px}
-#pausa{position:absolute;top:12px;right:12px;z-index:3;width:52px;height:52px;border-radius:50%;background:#170a10b3;display:grid;place-items:center}
-#pausa svg{width:24px;height:24px}
-#fermo{position:absolute;inset:0;z-index:4;width:100%;background:#170a10e6;font-size:28px;line-height:1.5}
-#passi{position:absolute;top:30px;left:18px;right:78px;display:flex;gap:7px;z-index:2}
-#passi i{flex:1;height:10px;border-radius:5px;background:#ffffff38}
-#passi i.ok{background:var(--oro)}
-#inizio{position:absolute;inset:0;z-index:5;display:flex;flex-direction:column;justify-content:end;gap:14px;padding:0 20px 26px;background:linear-gradient(#170a1000 42%,#4a0a1ee6 66%,#4a0a1e)}
-#inizio h1{margin:0;font:400 50px/1 "Yeseva One",Georgia,serif;text-align:center;text-wrap:balance}
-#inizio p{margin:0 0 8px;text-align:center;font-weight:400}
-.regole{list-style:none;margin:0;padding:0;display:grid;gap:12px;font-size:19px}
-.regole li{display:grid;grid-template-columns:62px 1fr;gap:14px;align-items:center}
-.regole svg{width:62px;height:62px}
-.auto{cursor:pointer}
-.auto .anello{animation:lampo 1.4s ease-in-out infinite}
-@keyframes lampo{50%{opacity:.15}}
-.fermo .anello{display:none}
-.va{transition:transform 1.5s ease-in}
-@media(max-height:640px){body{font-size:18px}.si,.no{min-height:72px}#inizio h1{font-size:40px}}
-@media(prefers-reduced-motion:reduce){#img.lento,#chiavi,.tel,.anello{animation:none!important}.va{transition:none}}
-</style>
+<link rel="stylesheet" href="serie.css">
 </head>
 <body>
 <main>
-  <img id="img" alt="" src="media/s10.jpg">
-  <video id="vid" muted playsinline hidden></video>
-  <div id="figura" hidden></div>
-  <div id="passi" hidden></div>
-  <div id="sotto"><p id="testo" aria-live="polite"></p><div id="azioni"></div></div>
-  <button id="pausa" aria-label="Pausa" hidden><svg viewBox="0 0 24 24" fill="#fff6ec"><path d="M5 3h5v18H5zM14 3h5v18h-5z"/></svg></button>
-  <button id="fermo" hidden>In pausa<br>Tocca per continuare</button>
-  <section id="inizio">
+  <nav id="casa">
     <h1>La strada di Sofia</h1>
-    <p>Puntata 1: L'auto blu</p>
-    <button class="b primo" id="continua" hidden>Continua</button>
-    <button class="b primo" id="it">Inizia</button>
-    <button class="b" id="es">Empezar con ayuda en español</button>
-  </section>
+    <a class="b primo" id="continua" href="1.html#vai"></a>
+    <div class="due">
+      <a class="scelta" href="1.html"><img src="media/s10.jpg" alt=""><span><small>Puntata 1</small>L'auto blu</span></a>
+      <a class="scelta" href="2.html"><img src="media/p4.jpg" alt=""><span><small>Puntata 2</small>Il fratello</span></a>
+    </div>
+    <div class="due lingua"><button class="b piano" data-l="it">Italiano</button><button class="b piano" data-l="es">Ayuda en español</button></div>
+  </nav>
 </main>
-<audio id="voce"></audio>
-<audio id="musica" loop></audio>
 <script>
-{
-const $=i=>document.getElementById(i);
-const S='Sofia',R='Rosa',M='Marco',D='Daniel';
-// Ogni voce: chi parla, sottotitolo italiano, sottotitolo spagnolo. Il file audio ha lo stesso nome.
-// Con l'aiuto in spagnolo Rosa parla spagnolo (nome+'es'); gli altri personaggi restano in italiano.
-const T={
-s1:[S,'«Ti aspetto stasera, amore mio.» Quel messaggio non era per me.','«Te espero esta noche, mi amor.» Ese mensaje no era para mí.'],
-s2:[M,'Senza di me non sai neanche guidare!','¡Sin mí no sabes ni conducir!'],
-s3:[S,"Da vent'anni non guido. Ma stasera, sì!",'Hace veinte años que no conduzco. ¡Pero esta noche, sí!'],
-chiavi:[R,'Tocca le chiavi','Toca las llaves'],
-s4:[S,'Piano, Sofia. Respira.','Despacio, Sofia. Respira. Tú puedes.'],
-s5:[R,'Sono Rosa, il tuo navigatore. Le decisioni le prendi tu.','Soy Rosa, tu navegador. Las decisiones las tomas tú.'],
-s6:[R,"Un incrocio senza segnali. Da destra arriva un'auto blu.",'Un cruce sin señales. Por la derecha viene un auto azul.'],
-q1:[R,"Chi passa per primo? Tocca l'auto.",'¿Quién pasa primero? Toca el auto.'],
-w1:[S,'Oddio! Per un pelo!','¡Dios mío! ¡Por un pelo!'],
-r1:[R,'Senza segnali, da destra passa prima.','Sin señales, pasa primero el que viene por la derecha.'],
-s7:[S,'Mi ha guardata come se mi conoscesse.','Me miró como si me conociera.'],
-s8:[R,'Ti sta chiamando Marco.','Te está llamando Marco.'],
-s8b:[S,'Stasera no, Marco.','Esta noche no, Marco.'],
-s9:[R,'Qui c\'è lo STOP. La strada è vuota.','Aquí hay un STOP. La calle está vacía.'],
-q2:[R,'Freno o acceleratore?','¿Freno o acelerador?'],
-w2:[S,'Un motorino! Da dove è uscito?','¡Una moto! ¿De dónde salió?'],
-r2:[R,'STOP: mi fermo sempre. Arrestarsi = fermarsi.','STOP: me detengo siempre. «Arrestarsi» = detenerse.'],
-s10:[S,"L'auto blu è ancora dietro di me!",'¡El auto azul sigue detrás de mí!'],
-s11:[R,'Triangolo: dare precedenza. La strada è libera.','Triángulo: ceder el paso (dare precedenza). La calle está libre.'],
-q3:[R,'Cosa fai?','¿Qué haces?'],
-w3:[S,"Mi sono fermata, ma non c'era nessuno.",'Me detuve, pero no había nadie.'],
-r3:[R,'Triangolo: rallento. Se è libero, passo.','Triángulo: bajo la velocidad. Si está libre, paso.'],
-s12:[S,'Basta scappare. Voglio sapere chi è!','Basta de huir. ¡Quiero saber quién es!'],
-s12b:[R,"5 domande, e scopri chi è l'uomo dell'auto blu.",'5 preguntas, y descubres quién es el hombre del auto azul.'],
-s13:[D,'Sono Daniel. Tuo fratello.','Soy Daniel. Tu hermano.'],
-s14:[S,"Mio fratello è morto trent'anni fa.",'Mi hermano murió hace treinta años.'],
-fine:[R,'Fine della prima puntata. Brava!','Fin del primer capítulo. ¡Muy bien!'],
-brava:[R,'Brava! È giusto.','¡Muy bien! Es correcto.'],riprova:[R,'Riprova, con calma.','Inténtalo otra vez, con calma.'],
-precedenti:[R,'Nelle puntate precedenti…','En los capítulos anteriores…']};
-const STOP='<path d="M59 4h82l55 55v82l-55 55H59L4 141V59z" fill="#fff"/><path d="M62 12h76l50 50v76l-50 50H62l-50-50V62z" fill="#c8102e"/><text x="100" y="121" text-anchor="middle" font-family="Arial,sans-serif" font-weight="700" font-size="60" textLength="152" lengthAdjust="spacingAndGlyphs" fill="#fff">STOP</text>';
-const TRI='<path d="M10 20h180q9 0 4 8L104 182q-4 6-8 0L6 28q-5-8 4-8z" fill="#c8102e"/><path d="M39 42h122L100 148z" fill="#fff"/>';
-const svg=(d,n)=>`<svg viewBox="0 0 200 200" role="img" aria-label="${n}">${d}</svg>`;
-const segno={stop:svg(STOP,'Segnale STOP'),tri:svg(TRI,'Triangolo con la punta in giù')};
-const macchina=(c,v)=>`<rect x="-15" y="-28" width="30" height="56" rx="9" fill="${c}"/><rect x="-11" y="-15" width="22" height="11" rx="3" fill="${v}"/><rect x="-10" y="11" width="20" height="8" rx="3" fill="${v}"/><path d="M-12-26h7M5-26h7" stroke="#fff3c4" stroke-width="4"/>`;
-const auto=(id,x,y,g,c,nome)=>`<g id="${id}" class="auto" role="button" tabindex="0" aria-label="${nome}"><g class="va"><g transform="translate(${x} ${y})"><circle r="46" fill="transparent"/><circle class="anello" r="44" fill="none" stroke="#ffd9a0" stroke-width="5"/><g transform="rotate(${g})">${macchina(c,'#c9ecff')}</g></g></g></g>`;
-// Strada vista dall'alto, guida a destra: Sofia sale. Nel ripasso l'auto blu arriva da sinistra, così conta la regola e non il colore.
-const disegna=sin=>`<svg viewBox="0 0 320 320" aria-label="Incrocio visto dall'alto"><rect width="320" height="320" rx="22" fill="#3d5a3a"/><path d="M115 0h90v115h115v90H205v115h-90V205H0v-90h115z" fill="#50525a"/><path d="M160 0v105M160 215v105M0 160h105M215 160h105" stroke="#fff" stroke-width="3" stroke-dasharray="13 11"/>${auto('rossa',183,258,0,'#c8102e','Auto rossa di Sofia')}${sin?auto('blu',62,183,90,'#1d3f91','Auto blu, da sinistra'):auto('blu',258,137,-90,'#1d3f91','Auto blu, da destra')}<g font-family="Lexend,Verdana" font-weight="700" font-size="17" fill="#fff" text-anchor="middle"><text x="${sin?262:60}" y="264">Sofia</text><text x="${sin?58:262}" y="${sin?256:62}">${sin?L('Sinistra','Izquierda'):L('Destra','Derecha')}</text></g><path d="${sin?'M26 226h62m-13-11 13 11-13 11':'M298 88h-62m13-11-13 11 13 11'}" fill="none" stroke="#ffd9a0" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
-const icona={
-mano:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 13V6a1.5 1.5 0 0 1 3 0v5V4a1.5 1.5 0 0 1 3 0v7-6a1.5 1.5 0 0 1 3 0v7-4a1.5 1.5 0 0 1 3 0v7c0 4-2.500 7-6.500 7S7 20 5 16l-1.500-3c-.6-1.500 1.500-2.300 2.300-1z"/></svg>',
-via:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21V4M5 11l7-7 7 7"/></svg>',
-ok:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="m4 13 5 5L20 6"/></svg>',
-ko:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"><path d="M5 5l14 14M19 5 5 19"/></svg>',
-tel:'<svg viewBox="0 0 24 24" fill="#fff"><path d="M12 8c4 0 8 1.300 10 4 .8 1.200.5 3.200-.3 4.200-.5.6-1.200.6-1.900.3l-3-1.400c-.6-.3-.9-.8-.8-1.500l.2-1.900a13 13 0 0 0-8.400 0l.2 1.900c.1.700-.2 1.200-.8 1.500l-3 1.400c-.7.300-1.400.3-1.900-.3C1.500 15.200 1.200 13.200 2 12c2-2.700 6-4 10-4z"/></svg>'};
-// Testi dei quiz ministeriali: vero = risposta corretta.
-const QUIZ={
-v1:{f:'stop',vero:true,t:"Il segnale raffigurato obbliga ad arrestarsi all'incrocio e a dare la precedenza a destra e a sinistra",es:'La señal obliga a detenerse en el cruce y a ceder el paso a la derecha y a la izquierda'},
-v2:{f:'tri',vero:false,t:"Il segnale raffigurato obbliga a fermarsi prima di impegnare l'incrocio",es:'La señal obliga a detenerse antes de entrar en el cruce'},
-v3:{f:'inc',vero:false,t:'Giungendo in vicinanza di un incrocio bisogna passare sempre prima dei veicoli che arrivano da destra',es:'Al acercarse a un cruce hay que pasar siempre antes que los vehículos que llegan por la derecha'},
-v4:{f:'tri',vero:true,t:'Il segnale raffigurato obbliga a dare precedenza ai veicoli provenienti sia da destra che da sinistra',es:'La señal obliga a ceder el paso a los vehículos que vienen tanto de la derecha como de la izquierda'},
-v5:{f:'stop',vero:false,t:'Il segnale raffigurato obbliga ad arrestarsi solo se sopraggiungono altri veicoli',es:'La señal obliga a detenerse solo si se acercan otros vehículos'}};
-
-const mem={get(k,d){try{return JSON.parse(localStorage.getItem('sofia1-'+k))??d}catch{return d}},set(k,v){try{localStorage.setItem('sofia1-'+k,JSON.stringify(v))}catch{}}};
-let lingua=mem.get('lingua','it'),inPausa=false,fineVoce=null;
-const voce=$('voce'),musica=$('musica'),vid=$('vid'),img=$('img');
-
-// Scarica tutto in anticipo, così la storia non si blocca con poca rete.
-const pronti={};
-const file=f=>pronti[f]||'media/'+f;
-const VIDEO=['v11','v14','v14b','v16','v18','v21','v25','v26'];
-const LABBRA=['s4','s13','s14']; // frasi dette nel video: le labbra seguono la voce
-async function precarica(){
-  const tutti=['s26.jpg',...VIDEO.map(v=>v+'.mp4'),...[12,13,15,17,19,20,22,23,24].map(n=>`s${n}.jpg`),...[...Object.keys(T).flatMap(k=>T[k][0]===R?[k,k+'es']:k),...Object.keys(QUIZ).flatMap(k=>[k,k+'es',k.replace('v','f'),k.replace('v','f')+'es'])].map(n=>n+'.mp3')];
-  for(const f of new Set(tutti))try{const r=await fetch('media/'+f);if(r.ok)pronti[f]=URL.createObjectURL(await r.blob())}catch{return}
+// Il menu: «Continua» riprende da dove eri, oppure si sceglie. La memoria è quella scritta da motore.js.
+const TITOLI={1:"L'auto blu",2:'Il fratello'};
+const leggi=(k,d)=>{try{return JSON.parse(localStorage.getItem('sofia'+k))??d}catch{return d}};
+function mostra(){
+  const es=leggi('-lingua','it')==='es',iniziata=p=>leggi(p+'-capitolo',0)>0,finita=p=>leggi(p+'-errori',null)&&!iniziata(p),u=leggi('-ultima',1);
+  const p=finita(u)?Object.keys(TITOLI).find(n=>!finita(n))||1:u,b=document.getElementById('continua');
+  b.href=p+'.html#vai';b.textContent=`${iniziata(p)||p>1?es?'Continuar':'Continua':es?'Empezar':'Inizia'}: ${es?'capítulo':'puntata'} ${p}`;
+  for(const t of document.querySelectorAll('[data-l]'))t.setAttribute('aria-pressed',(t.dataset.l==='es')===es);
 }
-const attesa=ms=>new Promise(r=>{let t=ms;const i=setInterval(()=>{if(!inPausa&&(t-=100)<=0){clearInterval(i);r()}},100)});
-function zitto(){voce.pause();fineVoce?.()}
-function suona(nome){
-  zitto();
-  return new Promise(r=>{
-    const fine=()=>{if(fineVoce!==fine)return;fineVoce=voce.onended=voce.onerror=null;r()};
-    fineVoce=fine;voce.onended=fine;
-    voce.onerror=()=>attesa(3000).then(fine);
-    voce.onplaying=LABBRA.includes(nome)?()=>{vid.currentTime=voce.currentTime}:null;
-    voce.src=file(nome+'.mp3');
-    if(!inPausa)voce.play().catch(e=>{if(e.name==='NotAllowedError')pausa(true)});
-  });
-}
-function scrivi(chi,frase,sotto){$('testo').replaceChildren();if(chi){const b=document.createElement('b');b.textContent=chi;$('testo').append(b)}$('testo').append(frase||'');if(sotto){const t=document.createElement('small');t.lang='es';t.textContent=sotto;$('testo').append(t)}}
-const L=(it,es,l=lingua)=>l==='es'?es:it;
-const dici=(k,frase=true)=>{const [chi,it,es]=T[k];if(frase)scrivi(chi,L(it,es));return suona(chi===R?L(k,k+'es'):k)};
-function scena(n){
-  figura();
-  if(VIDEO.includes(n)){vid.src=file(n+'.mp4');vid.hidden=false;img.hidden=true;vid.play().catch(()=>{})}
-  else{vid.pause();vid.hidden=true;img.hidden=false;img.classList.remove('lento');img.src=file(n+'.jpg');void img.offsetWidth;img.classList.add('lento')}
-}
-function figura(html,pieno){const f=$('figura');f.hidden=!html;f.innerHTML=html||'';f.className=(pieno?'pieno ':'')+(html?.includes('0 0 200 200')?'segno':'')}
-function azioni(html='',classe=''){$('azioni').className=classe;$('azioni').innerHTML=html}
-const tocco=(els)=>new Promise(r=>{for(const e of els){const f=ev=>{if(ev.type==='keydown'&&!['Enter',' '].includes(ev.key))return;ev.preventDefault();r(e)};e.addEventListener('click',f);if(e.tagName!=='BUTTON')e.addEventListener('keydown',f)}});
-let ctx;
-function nota(giusto){
-  try{ctx??=new (window.AudioContext||webkitAudioContext)();ctx.resume();
-  (giusto?[660,880]:[220,175]).forEach((h,i)=>{const o=ctx.createOscillator(),g=ctx.createGain(),t=ctx.currentTime+i*.14;o.frequency.value=h;g.gain.setValueAtTime(.16,t);g.gain.exponentialRampToValueAtTime(.001,t+.4);o.connect(g).connect(ctx.destination);o.start(t);o.stop(t+.42)})}catch{}
-}
-function pausa(si){
-  inPausa=si;$('fermo').hidden=!si;$('fermo').innerText=L('In pausa\nTocca per continuare','En pausa\nToca para continuar');
-  if(si){voce.pause();musica.pause();vid.pause()}
-  else{if(fineVoce)voce.play().catch(()=>{});if(musica.src)musica.play().catch(()=>{});if(!vid.hidden&&!vid.ended)vid.play().catch(()=>{})}
-}
-$('pausa').onclick=()=>pausa(true);$('fermo').onclick=()=>pausa(false);
-document.addEventListener('visibilitychange',()=>{if(document.hidden&&$('inizio').hidden)pausa(true)});
-
-// Spiegazione breve: si riascolta quanto si vuole e si cambia lingua.
-async function spiega(k){
-  for(let l=lingua;;){
-    azioni(`<button class="b primo">${L('Ho capito, avanti','Entendido, seguir',l)}</button><div class="due" style="display:grid;gap:12px"><button class="b piano">${L('Riascolta','Escuchar otra vez',l)}</button><button class="b piano">${l==='es'?'In italiano':'En español'}</button></div>`);
-    scrivi(T[k][0],L(T[k][1],T[k][2],l));suona(L(k,k+'es',l));
-    const [avanti,,altra]=$('azioni').querySelectorAll('button'),b=await tocco($('azioni').querySelectorAll('button'));
-    zitto();
-    if(b===avanti)break;
-    if(b===altra)l=l==='es'?'it':'es';
-  }
-  azioni();
-}
-// Chiede finché la risposta è giusta. Restituisce true se la regola è già stata spiegata.
-async function finche(domanda,sbaglio,regola){
-  let spiegata=false;
-  while(true){
-    const ok=await domanda();azioni();nota(ok);
-    if(ok){await dici('brava');break}
-    await sbaglio();await spiega(regola);spiegata=true;await dici('riprova');
-  }
-  return spiegata;
-}
-async function vf(k,sfondo='s24'){
-  const q=QUIZ[k];scena(sfondo);figura(q.f==='inc'?disegna(false):segno[q.f],true);$('figura').classList.add('quiz');
-  $('figura').querySelector('svg').classList.add('fermo');
-  azioni(`<div class="due" style="display:grid;gap:12px"><button class="b si">${icona.ok}Vero</button><button class="b no">${icona.ko}Falso</button></div><div class="due" style="display:grid;gap:12px"><button class="b piano">${L('Riascolta','En italiano')}</button><button class="b piano">En español</button></div>`);
-  const [si,no,ancora,spagnolo]=$('azioni').querySelectorAll('button');
-  scrivi('',q.t,L('',q.es));suona(k);ancora.onclick=()=>suona(k);spagnolo.onclick=()=>{scrivi('',q.t,q.es);suona(k+'es')};
-  const ok=(await tocco([si,no])===si)===q.vero;
-  zitto();azioni();nota(ok);
-  await dici(ok?'brava':'riprova',false);
-  scrivi(L(q.vero?'È vero':'È falso',q.vero?'Vero = verdadero':'Falso = falso'),q.t,L('',q.es));
-  await suona('f'+k[1]+(lingua==='es'?'es':''));
-  return ok;
-}
-
-// Prove pratiche: chi guarda guida, nella storia e di nuovo nel ripasso.
-const PROVE={
-inc:sin=>finche(async()=>{
-    figura(disegna(sin),true);dici('q1');
-    const r=await tocco([$('rossa'),$('blu')]),ok=r.id===(sin?'rossa':'blu');zitto();
-    r.parentNode.classList.add('fermo');
-    const via=(id,v)=>$(id).firstChild.style.transform=v,rossa=()=>via('rossa','translateY(-300px)'),blu=()=>via('blu',`translateX(${sin?300:-300}px)`);
-    if(ok){(sin?rossa:blu)();await attesa(1300);(sin?blu:rossa)();await attesa(900)}
-    else{via('rossa','translateY(-72px)');via('blu',`translateX(${sin?45:-26}px)`);await attesa(900)}
-    return ok;
-  },async()=>{scena('s17');await dici('w1');figura(disegna(sin),true);$('figura').firstChild.classList.add('fermo')},'r1'),
-stop:()=>finche(async()=>{
-    scena('s20');figura(segno.stop);
-    azioni('<button class="ped"><i></i>Freno</button><button class="ped"><i></i>'+L('Acceleratore','Acelerador')+'</button>','pedali');
-    dici('q2');const [freno,gas]=$('azioni').children,r=await tocco([freno,gas]);zitto();return r===freno;
-  },async()=>{scena('v21');await dici('w2');figura(segno.stop,true)},'r2'),
-tri:()=>finche(async()=>{
-    scena('s23');figura(segno.tri);
-    azioni(`<button class="b">${icona.mano}${L('Mi fermo per forza','Paro siempre')}</button><button class="b">${icona.via}${L('Rallento, guardo e passo','Bajo la velocidad, miro y paso')}</button>`);
-    const [fermo,passo]=$('azioni').children;
-    // Illumina il pulsante mentre la voce lo legge: chi fatica a leggere segue la luce.
-    const t=voce.ontimeupdate=()=>{const s=voce.currentTime,[a,b]=PAUSE_Q3[lingua];fermo.classList.toggle('luce',s>a&&s<b);passo.classList.toggle('luce',s>=b)};
-    dici('q3');const r=await tocco([fermo,passo]);voce.ontimeupdate=null;zitto();return r===passo;
-  },async()=>{scena('s22');await dici('w3');figura(segno.tri,true)},'r3')};
-
-const CAPITOLI=[
-async function apertura(){
-  scena('v11');await dici('s1');
-  scena('s12');await dici('s2');
-  scena('s13');await dici('s3');
-  azioni('<button id="chiavi" aria-label="Prendi le chiavi"></button>');$('figura').after($('chiavi'));
-  dici('chiavi');await tocco([$('chiavi')]);$('chiavi').remove();nota(true);
-  scena('v14');await dici('s4');
-  scena('s15');await dici('s5');
-},
-async function incrocioSenzaSegnali(){
-  scena('v16');await dici('s6');
-  const gia=await PROVE.inc();
-  if(!gia){figura(disegna(false),true);$('figura').firstChild.classList.add('fermo');await spiega('r1')}
-  scena('v18');await dici('s7');
-  scena('s19');azioni(`<button class="tel" aria-label="Rifiuta la chiamata di Marco">${icona.tel}</button>`);
-  dici('s8');await tocco([$('azioni').firstChild]);zitto();azioni();
-  scena('v14b');await dici('s8b');await attesa(1200);
-},
-async function stop(){
-  scena('s20');figura(segno.stop);await dici('s9');
-  const gia=await PROVE.stop();
-  if(!gia){figura(segno.stop,true);await spiega('r2')}
-  scena('s22');await dici('s10');
-},
-async function triangolo(){
-  scena('s23');figura(segno.tri);await dici('s11');
-  const gia=await PROVE.tri();
-  if(!gia){figura(segno.tri,true);await spiega('r3')}
-  scena('s24');await dici('s12');
-},
-async function domande(){
-  scena('s24');await dici('s12b');
-  const coda=Object.keys(QUIZ),sbagliate=new Set;let fatte=0;
-  const passi=()=>{$('passi').hidden=false;$('passi').innerHTML=Object.keys(QUIZ).map((_,i)=>`<i class="${i<fatte?'ok':''}"></i>`).join('')};
-  while(coda.length){passi();const k=coda.shift();if(await vf(k))fatte++;else{sbagliate.add(k);coda.push(k)}}
-  passi();mem.set('errori',[...sbagliate]);await attesa(500);$('passi').hidden=true;
-},
-async function finale(){
-  scena('v25');await dici('s13');
-  scena('v26');await dici('s14');await attesa(700);
-  scena('s26');
-  azioni(`<ul class="regole"><li><svg viewBox="0 0 320 320">${disegna(false).replace(/^<svg[^>]*>/,'').replace(/ id="\w+"/g,'').replace(/class="auto" role="button" tabindex="0"/g,'class="fermo"')}</svg>${L('Senza segnali, da destra passa prima','Sin señales, pasa primero el de la derecha')}</li><li>${segno.stop}${L('Mi fermo sempre','Me detengo siempre')}</li><li>${segno.tri}${L('Rallento. Se è libero, passo','Bajo la velocidad. Si está libre, paso')}</li></ul><button class="b primo">${L('Guarda di nuovo','Ver otra vez')}</button>`);
-  mem.set('capitolo',0);dici('fine');
-  await tocco([$('azioni').lastChild]);zitto();azioni();scrivi();casa();
-}];
-const PAUSE_Q3={it:[1.4,3.2],es:[1.3,2.7]}; // secondi in cui la voce legge la prima e la seconda scelta
-
-async function vai(da){
-  $('inizio').hidden=true;$('pausa').hidden=false;mem.set('lingua',lingua);
-  musica.src=file('musica.mp3');musica.play().catch(()=>{});
-  if(!da){
-    // Ripasso: per ogni regola sbagliata si torna alla guida, poi si risponde alla domanda d'esame.
-    const errori=mem.get('errori',[]).filter(k=>QUIZ[k]);
-    if(errori.length){
-      scena('s22');await dici('precedenti');
-      const restano=[];
-      for(const f of new Set(errori.map(k=>QUIZ[k].f))){
-        scena(f==='inc'?'v16':f==='stop'?'s20':'s23');await PROVE[f](true);
-        for(const k of errori)if(QUIZ[k].f===f&&!await vf(k,'s22'))restano.push(k);
-      }
-      mem.set('errori',restano);scrivi();
-    }
-  }
-  for(let i=da;i<CAPITOLI.length;i++){mem.set('capitolo',i);await CAPITOLI[i]()}
-}
-function casa(){
-  musica.pause();figura();vid.hidden=true;img.hidden=false;img.classList.remove('lento');img.src='media/s10.jpg';
-  $('pausa').hidden=true;$('inizio').hidden=false;
-  const c=mem.get('capitolo',0);$('continua').hidden=!c;
-  $('it').textContent=c?"Dall'inizio":'Inizia';$('it').classList.toggle('primo',!c);
-  $('continua').onclick=()=>vai(c);
-}
-$('it').onclick=()=>{lingua='it';vai(0)};
-$('es').onclick=()=>{lingua='es';vai(0)};
-casa();precarica();
-}
+for(const t of document.querySelectorAll('[data-l]'))t.onclick=()=>{try{localStorage.setItem('sofia-lingua',JSON.stringify(t.dataset.l))}catch{}mostra()};
+addEventListener('pageshow',mostra);
 </script>
 </body>
 </html>

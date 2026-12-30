@@ -1,0 +1,65 @@
+:root{color-scheme:dark;--notte:#170a10;--vino:#7d1230;--rosso:#c8102e;--oro:#ffd9a0;--carta:#fff6ec;--si:#1f7a4d;--no:#b3261e}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--notte);color:var(--carta);font:600 20px/1.35 Lexend,Verdana,sans-serif;overflow:hidden}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;border:0;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+a:focus-visible,button:focus-visible,[role=button]:focus-visible{outline:4px solid var(--oro);outline-offset:3px}
+[hidden]{display:none!important}
+main{position:relative;height:100%;max-width:calc(100vh*.6);margin:auto;overflow:hidden;background:#000}
+#img,#vid{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#img.lento{animation:zoom 14s ease-out both}
+@keyframes zoom{to{transform:scale(1.09)}}
+#sotto{position:absolute;inset:auto 0 0;padding:90px 18px 22px;display:grid;gap:14px;background:linear-gradient(transparent,#170a10e6 38%,#170a10)}
+#testo{margin:0;text-align:center;text-wrap:balance}
+#testo b{display:block;font-size:15px;color:var(--oro)}
+#testo small{display:block;margin-top:8px;font-size:17px;font-weight:400;color:var(--oro)}
+#azioni{display:grid;gap:12px}
+.due{grid-template-columns:1fr 1fr}
+.b{min-height:68px;padding:12px 16px;border-radius:18px;background:var(--carta);color:#2a0d18;display:flex;align-items:center;justify-content:center;gap:12px;text-align:center}
+.b svg{flex:none;width:34px;height:34px}
+.primo{background:var(--rosso);color:#fff}
+.piano{min-height:52px;background:#ffffff24;color:var(--carta);font-size:17px}
+.si{background:var(--si);color:#fff;min-height:92px;font-size:25px}
+.no{background:var(--no);color:#fff;min-height:92px;font-size:25px}
+.luce{box-shadow:0 0 0 6px var(--oro)}
+#figura{position:absolute;inset:0 0 auto;height:56%;display:grid;place-items:center;padding:64px 18px 0}
+#figura.segno{height:50%}#figura.quiz{height:44%}#figura.segno svg{width:min(66%,250px)}
+#figura svg{width:100%;height:100%;filter:none}
+.pieno{background:var(--notte)}
+#azioni.pedali{display:flex;justify-content:center;align-items:end;gap:34px}
+.ped{width:min(38%,150px);background:none;padding:0;display:grid;gap:8px;justify-items:center}
+.ped i{display:block;width:100%;height:104px;border-radius:14px;background:repeating-linear-gradient(#4b4f57 0 10px,#24262b 10px 18px);border:5px solid #b9bfc9;box-shadow:0 8px 0 #6d727c}
+.ped:last-child i{width:62%;height:128px}
+.ped:active i{transform:translateY(7px);box-shadow:0 1px 0 #6d727c}
+#chiavi{position:absolute;left:50%;top:60%;width:170px;height:170px;margin:-85px;border-radius:50%;background:#ffd9a01f;border:5px solid var(--oro);animation:batti 1.4s ease-in-out infinite}
+@keyframes batti{50%{transform:scale(1.13)}}
+.tel{justify-self:center;width:104px;height:104px;border-radius:50%;background:var(--no);display:grid;place-items:center;animation:batti 1.4s ease-in-out infinite}
+.tel svg{width:52px;height:52px}
+#pausa{position:absolute;top:12px;right:12px;z-index:3;width:52px;height:52px;border-radius:50%;background:#170a10b3;display:grid;place-items:center}
+#pausa svg{width:24px;height:24px}
+#fermo{position:absolute;inset:0;z-index:4;background:#170a10e6;display:grid;align-content:center;gap:16px;padding:24px;text-align:center}
+#fermo p{margin:0;font-size:28px}
+#passi{position:absolute;top:30px;left:18px;right:78px;display:flex;gap:7px;z-index:2}
+#passi i{flex:1;height:10px;border-radius:5px;background:#ffffff38}
+#passi i.ok{background:var(--oro)}
+#inizio{position:absolute;inset:0;z-index:5;display:flex;flex-direction:column;justify-content:end;gap:14px;padding:0 20px 26px;background:linear-gradient(#170a1000 42%,#4a0a1ee6 66%,#4a0a1e)}
+#inizio h1{margin:0;font:400 50px/1 "Yeseva One",Georgia,serif;text-align:center;text-wrap:balance}
+#inizio p{margin:0 0 8px;text-align:center;font-weight:400}
+.regole{list-style:none;margin:0;padding:0;display:grid;gap:12px;font-size:19px}
+.regole li{display:grid;grid-template-columns:62px 1fr;gap:14px;align-items:center}
+.regole svg{width:62px;height:62px}
+.auto{cursor:pointer}
+.auto .anello{animation:lampo 1.4s ease-in-out infinite}
+@keyframes lampo{50%{opacity:.15}}
+.fermo .anello{display:none}
+#casa{position:absolute;inset:0;overflow-y:auto;display:flex;flex-direction:column;gap:14px;padding:26px 18px 22px;background:linear-gradient(#170a10,#4a0a1e)}
+#casa h1{margin:0 0 4px;font:400 44px/1 "Yeseva One",Georgia,serif;text-align:center;text-wrap:balance}
+#casa .due{display:grid;gap:12px}
+.scelta{border-radius:18px;overflow:hidden;background:#ffffff24;text-align:center;display:grid;grid-template-rows:1fr auto;font-size:18px;line-height:1.25}
+.scelta img{display:block;width:100%;height:clamp(110px,24vh,210px);object-fit:cover}
+.scelta span{padding:10px 8px 12px}
+.scelta small{display:block;font-size:15px;font-weight:400;color:var(--oro)}
+.lingua button[aria-pressed=true]{background:var(--oro);color:#2a0d18}
+@media(max-height:640px){body{font-size:18px}.si,.no{min-height:72px}#inizio h1{font-size:40px}#casa h1{font-size:34px}}
+@media(prefers-reduced-motion:reduce){#img.lento,#chiavi,.tel,.anello{animation:none!important}}
