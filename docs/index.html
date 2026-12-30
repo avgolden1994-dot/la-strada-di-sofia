@@ -50,7 +50,7 @@ main{position:relative;height:100%;max-width:calc(100vh*.6);margin:auto;overflow
 .ped i{display:block;width:100%;height:104px;border-radius:14px;background:repeating-linear-gradient(#4b4f57 0 10px,#24262b 10px 18px);border:5px solid #b9bfc9;box-shadow:0 8px 0 #6d727c}
 .ped:last-child i{width:62%;height:128px}
 .ped:active i{transform:translateY(7px);box-shadow:0 1px 0 #6d727c}
-#chiavi{position:absolute;left:46%;top:66%;width:170px;height:170px;margin:-85px;border-radius:50%;background:#ffd9a01f;border:5px solid var(--oro);animation:batti 1.4s ease-in-out infinite}
+#chiavi{position:absolute;left:50%;top:60%;width:170px;height:170px;margin:-85px;border-radius:50%;background:#ffd9a01f;border:5px solid var(--oro);animation:batti 1.4s ease-in-out infinite}
 @keyframes batti{50%{transform:scale(1.13)}}
 .tel{justify-self:center;width:104px;height:104px;border-radius:50%;background:var(--no);display:grid;place-items:center;animation:batti 1.4s ease-in-out infinite}
 .tel svg{width:52px;height:52px}
@@ -159,7 +159,8 @@ const voce=$('voce'),musica=$('musica'),vid=$('vid'),img=$('img');
 // Scarica tutto in anticipo, così la storia non si blocca con poca rete.
 const pronti={};
 const file=f=>pronti[f]||'media/'+f;
-const VIDEO=['v11','v14','v16','v18','v21','v25','v26'];
+const VIDEO=['v11','v14','v14b','v16','v18','v21','v25','v26'];
+const LABBRA=['s4','s13','s14']; // frasi dette nel video: le labbra seguono la voce
 async function precarica(){
   const tutti=['s26.jpg',...VIDEO.map(v=>v+'.mp4'),...[12,13,15,17,19,20,22,23,24].map(n=>`s${n}.jpg`),...[...Object.keys(T).flatMap(k=>T[k][0]===R?[k,k+'es']:k),...Object.keys(QUIZ).flatMap(k=>[k,k+'es',k.replace('v','f'),k.replace('v','f')+'es'])].map(n=>n+'.mp3')];
   for(const f of new Set(tutti))try{const r=await fetch('media/'+f);if(r.ok)pronti[f]=URL.createObjectURL(await r.blob())}catch{return}
@@ -172,6 +173,7 @@ function suona(nome){
     const fine=()=>{if(fineVoce!==fine)return;fineVoce=voce.onended=voce.onerror=null;r()};
     fineVoce=fine;voce.onended=fine;
     voce.onerror=()=>attesa(3000).then(fine);
+    voce.onplaying=LABBRA.includes(nome)?()=>{vid.currentTime=voce.currentTime}:null;
     voce.src=file(nome+'.mp3');
     if(!inPausa)voce.play().catch(e=>{if(e.name==='NotAllowedError')pausa(true)});
   });
@@ -278,7 +280,7 @@ async function incrocioSenzaSegnali(){
   scena('v18');await dici('s7');
   scena('s19');azioni(`<button class="tel" aria-label="Rifiuta la chiamata di Marco">${icona.tel}</button>`);
   dici('s8');await tocco([$('azioni').firstChild]);zitto();azioni();
-  scena('v14');await dici('s8b');
+  scena('v14b');await dici('s8b');await attesa(1200);
 },
 async function stop(){
   scena('s20');figura(segno.stop);await dici('s9');
@@ -307,7 +309,7 @@ async function finale(){
   mem.set('capitolo',0);dici('fine');
   await tocco([$('azioni').lastChild]);zitto();azioni();scrivi();casa();
 }];
-const PAUSE_Q3={it:[1,2.45],es:[1.1,2.3]}; // secondi in cui la voce legge la prima e la seconda scelta
+const PAUSE_Q3={it:[1.4,3.2],es:[1.3,2.7]}; // secondi in cui la voce legge la prima e la seconda scelta
 
 async function vai(da){
   $('inizio').hidden=true;$('pausa').hidden=false;mem.set('lingua',lingua);
