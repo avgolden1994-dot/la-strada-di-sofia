@@ -154,7 +154,7 @@ async function finale(){
   scena('t14');await dici('t14');await attesa(600);
   scena('t15');await dici('t15');await attesa(300);
   scena('t16');await dici('t16');await attesa(1500);
-  azioni(`<ul class="regole"><li>${semaforo('g')}${L('Giallo: mi fermo, se posso','Amarillo: me detengo, si puedo')}</li><li>${vigile('fronte')}${L('Il vigile comanda più del semaforo','El policía manda más que el semáforo')}</li><li>${semaforo('g*')}${L('Lampeggia: passo piano, da destra passa prima','Parpadea: paso despacio, primero el de la derecha')}</li></ul><a class="b primo" href="quiz.html">${L('Quiz generale','Quiz general')}</a><button class="b piano">${L('Guarda di nuovo','Ver otra vez')}</button><a class="b piano" href="./">Menu</a>`);
+  azioni(`<ul class="regole"><li>${semaforo('g')}${L('Giallo: mi fermo, se posso','Amarillo: me detengo, si puedo')}</li><li>${vigile('fronte')}${L('Il vigile comanda più del semaforo','El policía manda más que el semáforo')}</li><li>${semaforo('g*')}${L('Lampeggia: passo piano, da destra passa prima','Parpadea: paso despacio, primero el de la derecha')}</li></ul><a class="b primo" href="4.html">${L('Puntata 4: Troppo veloce','Capítulo 4: Demasiado rápido')}</a><button class="b piano">${L('Guarda di nuovo','Ver otra vez')}</button><a class="b piano" href="./">Menu</a>`);
   mem.set('capitolo',0);dici('fine3');
   await tocco([$('azioni').querySelector('button')]);zitto();azioni();scrivi();casa();
 }];

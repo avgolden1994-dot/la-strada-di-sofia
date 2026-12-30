@@ -42,7 +42,21 @@ const vigile=p=>`<img class="vigile" src="quiz/fig/${VIGILE[p][0]}.jpeg" alt="${
 const coppia=(...p)=>`<div class="coppie">${p.map(x=>`<div>${vigile(x)}${semaforo(VIGILE[x][1])}</div>`).join('')}</div>`;
 // Come disegna(), con un semaforo giallo che lampeggia accanto a Sofia.
 const disegnaLampeggia=sin=>disegna(sin).replace(/<\/svg>$/,`<g transform="translate(222 202) scale(.24)">${lampade('g*')}</g></svg>`);
-const FIGURE={semaforo:()=>semaforo('rgv'),lampeggia:()=>semaforo('rgv'),vigile:()=>vigile('fronte'),vigileAlto:()=>vigile('alto'),stop:()=>segno.stop,tri:()=>segno.tri,inc:()=>disegna(false),svolta:()=>disegnaSvolta(),tre:()=>disegnaTre(['B','H','C'],true),tram:()=>disegnaTram()};
+// Limiti generali, come nel cartello ufficiale: numero, nome d'esame, spiegazione, disegno. Ogni tocco di pedale vale 20 km/h, così i limiti sono gradini.
+const CITTA='<path d="M14 150v-42h14V88h16v14h12V70l10-14 10 14v32h12V60h20v42h10V78h18v24h12V90l12-10 12 10v18h14v42z" fill="#1b1b1b"/>',PONTE='<path d="M78 34h18v44H68zM104 34h18l10 44h-28zM30 88h140v10h-14v10h-12V98H56v10H44V98H30zM64 112h32v58H48zM104 112h32l16 58h-48z" fill="#fff"/>';
+const STRADE={citta:[50,'Centro abitato',[['Città','e paesi'],['Ciudades','y pueblos']],'<rect x="4" y="4" width="192" height="192" rx="22" fill="#fff"/>'+CITTA],campagna:[90,'Strada extraurbana secondaria',[['Strada','di campagna'],['Carretera','de campo']],'<rect x="4" y="4" width="192" height="192" rx="22" fill="#fff"/>'+CITTA+'<path d="M28 172 172 48" stroke="#c8102e" stroke-width="15"/>'],blu:[110,'Strada extraurbana principale',[['Strada grande','(cartello blu)'],['Carretera grande','(cartel azul)']],'<rect x="4" y="4" width="192" height="192" rx="22" fill="#173f8a"/>'+PONTE],verde:[130,'Autostrada',[['Autostrada','(cartello verde)'],['Autopista','(cartel verde)']],'<rect x="4" y="4" width="192" height="192" rx="22" fill="#00693c"/>'+PONTE]};
+const NUVOLA='<path d="M44 74a26 26 0 0 1 4-51 36 36 0 0 1 68-4 28 28 0 0 1 8 55z" fill="#dfe6ee"/><path d="M52 90l-8 22M80 90l-8 22M108 90l-8 22" stroke="#6db7f2" stroke-width="9" stroke-linecap="round"/>';
+const limite=(n,x,y,k)=>`<g transform="translate(${x} ${y}) scale(${k})"><circle r="48" fill="#fff"/><circle r="40" fill="#fff" stroke="#c8102e" stroke-width="13"/><text y="13" text-anchor="middle" font-family="Arial,sans-serif" font-weight="700" font-size="${n>99?35:42}" fill="#111">${n}</text></g>`;
+const segnoLimite=n=>svg(limite(n,100,100,1.9),'Limite massimo di velocità '+n);
+const limiteGrande=()=>`<svg viewBox="0 0 320 270" role="img" aria-label="Cartello bianco con il nome del paese, massimo 50"><rect x="8" y="8" width="304" height="92" rx="10" fill="#fff"/><rect x="15" y="15" width="290" height="78" rx="6" fill="none" stroke="#111" stroke-width="5"/><text x="160" y="67" text-anchor="middle" font-family="Arial,sans-serif" font-weight="700" font-size="37" fill="#111">BORGO SOLE</text>${limite(50,160,190,1.55)}</svg>`;
+const cartello=(s,piove)=>svg(STRADE[s][3]+(piove?`<g transform="translate(74 84)scale(.95)"><path d="M-6-6h142v128H-6z" fill="#170a10" opacity=".78"/>${NUVOLA}</g>`:''),STRADE[s][1]+(piove?' con la pioggia':''));
+// La scala dei limiti da guardare: tutti e quattro, o solo i due che scendono con la pioggia.
+const scala=piove=>{const righe=piove?['blu','verde']:Object.keys(STRADE);return`<svg viewBox="0 0 320 ${righe.length*78+8}" role="img" aria-label="Limiti di velocità${piove?' con la pioggia':''}">${righe.map((s,i)=>`<g transform="translate(0 ${i*78+4})"><rect width="320" height="72" rx="14" fill="#ffffff1a"/><g transform="translate(8 6)scale(.3)">${STRADE[s][3]}</g>${limite(STRADE[s][0]-(piove?20:0),272,36,.68)}${piove?`<g transform="translate(128 6)scale(.46)">${NUVOLA}</g>`:`<text x="84" font-family="Lexend,Verdana" font-size="17" font-weight="600" fill="#fff6ec">${L(...STRADE[s][2]).map((t,j)=>`<tspan x="84" y="${31+j*23}">${t}</tspan>`).join('')}</text>`}</g>`).join('')}</svg>`};
+const gradi=v=>(v-90)*1.125;
+const tachimetro=(v,s,piove)=>`<svg viewBox="0 0 340 224" role="img" aria-label="Tachimetro"><path d="M22 176a148 148 0 0 1 296 0v14q0 14-14 14H36q-14 0-14-14z" fill="#170a10" opacity=".93"/><path d="M34 176a136 136 0 0 1 272 0" fill="none" stroke="#ffffff40" stroke-width="5"/>${[30,50,70,90,110,130,150].map(n=>`<g transform="translate(170 176)rotate(${gradi(n)})"><path d="M0-136v16" stroke="#fff6ec" stroke-width="5"/><text transform="translate(0-102)rotate(${-gradi(n)})" y="7" text-anchor="middle" font-family="Lexend,Verdana" font-weight="600" font-size="20" fill="#fff6ec">${n}</text></g>`).join('')}<g transform="translate(170 176)"><g id="ago" style="transform:rotate(${gradi(v)}deg)"><path d="M-6 8 0-84 6 8z" fill="#ff4b3a"/></g><circle r="11" fill="#fff6ec"/></g><g transform="translate(116 180)"><rect width="108" height="42" rx="12" fill="#fff6ec"/><text x="54" y="29" text-anchor="middle" font-family="Lexend,Verdana" font-weight="700" font-size="22" fill="#170a10"><tspan id="kmh">${v}</tspan> km/h</text></g><g transform="translate(0 0)scale(.36)">${STRADE[s][3]}</g>${piove?`<g transform="translate(268 0)scale(.5)">${NUVOLA}</g>`:''}</svg>`;
+const FIGURE={semaforo:()=>semaforo('rgv'),lampeggia:()=>semaforo('rgv'),vigile:()=>vigile('fronte'),vigileAlto:()=>vigile('alto'),stop:()=>segno.stop,tri:()=>segno.tri,inc:()=>disegna(false),svolta:()=>disegnaSvolta(),tre:()=>disegnaTre(['B','H','C'],true),tram:()=>disegnaTram(),citta:()=>ritaglio('8d8b8175','8 66 184 68','Cartello bianco con il nome di una città'),limiti:()=>ritaglio('9265cf5f','51 24 98 160','Cartello con i limiti generali in Italia'),limite:()=>ufficiale('fa617b37','Limite massimo di velocità 80'),pioggia:()=>cartello('verde',true),pallone:()=>`<img class="vigile" src="${file('u4.jpg')}" alt="Un pallone sulla strada">`};
+const ufficiale=(f,nome)=>`<img class="vigile" src="quiz/fig/${f}.jpeg" alt="${nome}">`; // figura dell'elenco ministeriale
+const ritaglio=(f,parte,nome)=>`<svg viewBox="${parte}" role="img" aria-label="${nome}"><image href="quiz/fig/${f}.jpeg" width="200" height="200"/></svg>`; // la stessa figura senza il bianco intorno, per leggerla meglio
 const spento=h=>h.replace(/ id="\w+"/g,'').replace(/class="auto" role="button" tabindex="0"/g,'class="fermo"'); // disegno da guardare, non da toccare
 // Muove un veicolo lungo punti [x,y,gradi] a velocità costante, partendo da dove si trova.
 const DRITTO=[0,-300,0],GIRA=[[0,-78,0],[-14,-108,-45],[-50,-121,-90],[-240,-121,-90]];
@@ -129,9 +143,33 @@ const giocoDestra=(disegno,sin)=>async()=>{
   else{muovi('rossa',[[0,-72,0]],900);muovi('blu',[[sin?45:-26,0,0]],900);await attesa(900)}
   return ok;
 };
+// Tachimetro: porta la lancetta al limite massimo della strada. passi = [scena, strada, velocità di partenza, battuta, piove].
+// Restare sotto il limite non è un errore: Rosa dice solo che si può salire. Superarlo sì.
+const giocoLimite=(passi,prima=true)=>{
+  let i=0;
+  return async()=>{
+    for(;i<passi.length;i++){
+      const [sfondo,strada,parti,frase,piove]=passi[i],[limite,nome,facile]=STRADE[strada],max=limite-(piove?20:0);let v=parti;
+      scena(sfondo);figura(tachimetro(v,strada,piove));$('figura').classList.add('cruscotto');
+      azioni(`<div class="pedali"><button class="ped"><i></i>Freno</button><button class="ped"><i></i>${L('Acceleratore','Acelerador')}</button></div><button class="b primo">${L('Va bene così','Así está bien')}</button>`);
+      const [freno,gas,fatto]=$('azioni').querySelectorAll('button');dici(prima?frase:'q11');
+      for(;;){
+        const b=await tocco([freno,gas,fatto]);
+        if(b!==fatto){v=Math.min(150,Math.max(30,v+(b===gas?20:-20)));$('ago').style.transform=`rotate(${gradi(v)}deg)`;$('kmh').textContent=v}
+        else if(v===max)break;
+        else if(v>max){zitto();prima=false;return false}
+        else dici('q12');
+      }
+      zitto();azioni();prima=true;
+      if(i<passi.length-1)nota(true);
+      scrivi(L(...facile).join(' '),`${nome}${piove?L(' con la pioggia',' (con lluvia)'):''}: ${max} km/h`);await attesa(2200);
+    }
+    return true;
+  };
+};
 async function vf(k,sfondo=SFONDI.quiz){
   const q=DOMANDE[k];scena(sfondo);figura(FIGURE[q.f](),true);$('figura').classList.add('quiz');
-  $('figura').firstChild.classList.add('fermo');$('testo').classList.toggle('lungo',q.t.length>90); // frasi lunghe: caratteri un po' più piccoli sui telefoni bassi
+  $('figura').firstChild.classList.add('fermo');$('testo').classList.toggle('lungo',q.t.length>80); // frasi lunghe: caratteri un po' più piccoli sui telefoni bassi
   azioni(`<div class="due" style="display:grid;gap:12px"><button class="b si">${icona.ok}Vero</button><button class="b no">${icona.ko}Falso</button></div><div class="due" style="display:grid;gap:12px"><button class="b piano">${L('Riascolta','En italiano')}</button><button class="b piano">En español</button></div>`);
   const [si,no,ancora,spagnolo]=$('azioni').querySelectorAll('button');
   scrivi('',q.t,L('',q.es),q.k);suona(k);ancora.onclick=()=>suona(k);spagnolo.onclick=()=>{scrivi('',q.t,q.es,q.k);suona(k+'es')};

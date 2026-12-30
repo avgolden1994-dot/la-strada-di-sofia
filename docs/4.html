@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<title>La strada di Sofia</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="description" content="Puntata 4: Troppo veloce. Una serie dove decidi tu.">
+<meta property="og:title" content="La strada di Sofia">
+<meta property="og:description" content="Puntata 4: Troppo veloce. Una serie dove decidi tu.">
+<meta property="og:image" content="https://avgolden1994-dot.github.io/la-strada-di-sofia/anteprima.jpg">
+<meta name="theme-color" content="#170a10">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Sofia">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icona-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;600;700&family=Yeseva+One&display=swap">
+<link rel="stylesheet" href="serie.css">
+</head>
+<body>
+<main>
+  <img id="img" alt="" src="media/u0.jpg">
+  <video id="vid" muted playsinline hidden></video>
+  <div id="figura" hidden></div>
+  <div id="passi" hidden></div>
+  <div id="sotto"><p id="testo" aria-live="polite"></p><div id="azioni"></div></div>
+  <button id="pausa" aria-label="Pausa" hidden><svg viewBox="0 0 24 24" fill="#fff6ec"><path d="M5 3h5v18H5zM14 3h5v18h-5z"/></svg></button>
+  <div id="fermo" hidden></div>
+  <section id="inizio">
+    <h1>La strada di Sofia</h1>
+    <p>Puntata 4: Troppo veloce</p>
+    <button class="b primo" id="continua" hidden>Continua</button>
+    <button class="b primo" id="it">Inizia</button>
+    <button class="b" id="es">Empezar con ayuda en español</button>
+    <a class="b piano" href="./">Menu</a>
+  </section>
+</main>
+<audio id="voce"></audio>
+<audio id="musica" loop></audio>
+<script src="comune.js"></script>
+<script src="motore.js"></script>
+<script src="domande.js"></script>
+<script>
+const PUNTATA=4;
+// Ogni voce: chi parla, sottotitolo italiano, sottotitolo spagnolo. Il file audio ha lo stesso nome.
+const T={...COMUNI,
+u0:[R,'Marco è dietro di voi, e corre.','Marco está detrás de ustedes, y corre.'],
+u1:[D,'Non correre, Sofia! Vuole farti sbagliare.','¡No corras, Sofia! Quiere que te equivoques.'],
+u2:[R,'Entri in un paese. Qual è il massimo?','Entras en un pueblo. ¿Cuál es el máximo?'],
+q11:[R,'Qual è la velocità massima, qui?','¿Cuál es la velocidad máxima, aquí?'],
+q12:[R,"Puoi salire ancora un po'.",'Puedes subir un poco más.'],
+u3:[S,'Una multa! Andavo troppo forte!','¡Una multa! ¡Iba demasiado rápido!'],
+r10:[R,'Città e paesi: massimo 50.','Ciudades y pueblos: máximo 50.'],
+u4:[R,'Un pallone sulla strada! Cosa fai?','¡Una pelota en la calle! ¿Qué haces?'],
+q13:[R,'Cosa fai?','¿Qué haces?'],
+u5:[S,"Un bambino! Non l'avevo visto!",'¡Un niño! ¡No lo había visto!'],
+r11:[R,"Dietro un pallone c'è un bambino: rallento.",'Detrás de una pelota hay un niño: bajo la velocidad.'],
+u6:[S,'Prendi il pallone, piccolo. Ti aspetto.','Recoge la pelota, pequeño. Te espero.'],
+u7:[M,"Un'altra multa?!",'¿¡Otra multa!?'],
+u8:[R,'Strada di campagna. Qual è il massimo?','Carretera de campo. ¿Cuál es el máximo?'],
+u9:[R,'Strada grande, cartello blu. Qual è il massimo?','Carretera grande, cartel azul. ¿Cuál es el máximo?'],
+u10:[R,'Autostrada! Qual è il massimo?','¡Autopista! ¿Cuál es el máximo?'],
+r12:[R,'La scala: 50, 90, 110, 130.','La escalera: 50, 90, 110, 130.'],
+u11:[R,'Piove forte. Adesso qual è il massimo?','Llueve fuerte. Ahora, ¿cuál es el máximo?'],
+u12:[S,'Aiuto! La macchina scivola!','¡Ayuda! ¡El auto resbala!'],
+r13:[R,'Con la pioggia: 20 in meno.','Con la lluvia: 20 menos.'],
+u13:[R,'Vi fermate. Ma Marco arriva troppo forte!','Se detienen. ¡Pero Marco llega demasiado rápido!'],
+u14:[M,'La mia macchina! Sofia, aiutami!','¡Mi auto! ¡Sofia, ayúdame!'],
+u15:[S,'Senza di me non sai neanche guidare!','¡Sin mí no sabes ni conducir!'],
+u16:[R,'5 domande, e leggi la terza pagina.','5 preguntas, y lees la tercera página.'],
+u17:[D,'Marco vende la tua casa. Venerdì, a Milano!','Marco vende tu casa. ¡El viernes, en Milán!'],
+u18:[S,'Questa firma non è la mia!','¡Esta firma no es la mía!'],
+u19:[D,'Sofia! Frena!','¡Sofia! ¡Frena!'],
+fine4:[R,'Fine della quarta puntata. Brava!','Fin del cuarto capítulo. ¡Muy bien!']};
+const VIDEO=['u0','u1','u4','u7','u11','u13','u14','u15','u17','u18','u19'],FOTO=['u0','u2','u3','u4','u5','u6','u8','u9','u10','u12','u16'],LABBRA=['u1','u7','u14','u15','u17','u18','u19'];
+const QUIZ=['v16','v17','v18','v19','v20'];
+const SFONDI={copertina:'u0',quiz:'u16',ripasso:'u2',citta:'u2',limiti:'u8',limite:'u4',pioggia:'u11',pallone:'u4'};
+// Prove pratiche. Chi sbaglia vede cosa succede, ascolta la regola e riprova.
+const multa=async()=>{scena('u3');await dici('u3')};
+const PROVE={
+citta:ripasso=>finche(giocoLimite([['u2','citta',ripasso?110:90,'u2']],!ripasso),async()=>{await multa();figura(limiteGrande(),true)},'r10'),
+limiti:ripasso=>finche(giocoLimite(ripasso?[['u10','verde',90,'u10'],['u8','campagna',130,'u8'],['u9','blu',50,'u9']]:[['u8','campagna',50,'u8'],['u9','blu',90,'u9'],['u10','verde',110,'u10']],!ripasso),async()=>{await multa();figura(scala(),true)},'r12'),
+// Nel ripasso piove sulla strada con il cartello blu: conta la regola, non il numero.
+pioggia:ripasso=>finche(giocoLimite([['u11',ripasso?'blu':'verde',ripasso?110:130,'u11',true]],!ripasso),async()=>{scena('u12');await dici('u12');figura(scala(true),true)},'r13'),
+pallone:(ripasso,prima=!ripasso)=>finche(async()=>{
+    scena('u4');
+    const b=[`<button class="b">${icona.clacson}${L('Suono e passo','Toco la bocina y paso')}</button>`,`<button class="b">${icona.mano}${L('Rallento','Bajo la velocidad')}</button>`];
+    azioni((ripasso?b.reverse():b).join(''));
+    const tasti=[...$('azioni').children];dici(prima?'u4':'q13');prima=false;
+    const r=await tocco(tasti);zitto();return r===tasti[ripasso?0:1];
+  },async()=>{scena('u5');await dici('u5')},'r11')};
+PROVE.limite=PROVE.pallone;
+
+const CAPITOLI=[
+async function apertura(){
+  scena('u0');await dici('u0');await attesa(700);
+  scena('u1');await dici('u1');await attesa(300);
+},
+async function ilPaese(){
+  if(!await PROVE.citta()){figura(limiteGrande(),true);await spiega('r10')}
+},
+async function ilPallone(){
+  const spiegata=await PROVE.pallone();
+  scena('u6');await dici('u6');await attesa(700);
+  if(!spiegata)await spiega('r11');
+  scena('u7');await dici('u7');await attesa(500);
+},
+async function laScala(){
+  if(!await PROVE.limiti()){figura(scala(),true);await spiega('r12')}
+},
+async function laPioggia(){
+  if(!await PROVE.pioggia()){figura(scala(true),true);await spiega('r13')}
+},
+async function lArea(){
+  scena('u13');await dici('u13');await attesa(900);
+  scena('u14');await dici('u14');await attesa(400);
+  scena('u15');await dici('u15');await attesa(900);
+},
+async function laTerzaPagina(){
+  scena('u16');await dici('u16');
+  await quiz();
+},
+async function finale(){
+  scena('u17');await dici('u17');await attesa(500);
+  scena('u18');await dici('u18');await attesa(700);
+  scena('u19');await dici('u19');await attesa(1500);
+  azioni(`<ul class="regole"><li>${segnoLimite(50)}${L('Città 50, campagna 90, cartello blu 110, autostrada 130','Ciudad 50, campo 90, cartel azul 110, autopista 130')}</li><li>${cartello('verde',true)}${L('Con la pioggia: 20 in meno','Con la lluvia: 20 menos')}</li><li><img src="${file('u4.jpg')}" alt="">${L('Un pallone? Rallento sempre','¿Una pelota? Siempre bajo la velocidad')}</li></ul><a class="b primo" href="quiz.html">${L('Quiz generale','Quiz general')}</a><button class="b piano">${L('Guarda di nuovo','Ver otra vez')}</button><a class="b piano" href="./">Menu</a>`);
+  mem.set('capitolo',0);dici('fine4');
+  await tocco([$('azioni').querySelector('button')]);zitto();azioni();scrivi();casa();
+}];
+casa();precarica();
+</script>
+</body>
+</html>
