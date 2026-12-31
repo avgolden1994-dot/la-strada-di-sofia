@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<title>La strada di Sofia</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="description" content="Puntata 6: Il sorpasso. Una serie dove decidi tu.">
+<meta property="og:title" content="La strada di Sofia">
+<meta property="og:description" content="Puntata 6: Il sorpasso. Una serie dove decidi tu.">
+<meta property="og:image" content="https://avgolden1994-dot.github.io/la-strada-di-sofia/anteprima.jpg">
+<meta name="theme-color" content="#170a10">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Sofia">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icona-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;600;700&family=Yeseva+One&display=swap">
+<link rel="stylesheet" href="serie.css">
+</head>
+<body>
+<main>
+  <img id="img" alt="" src="media/y2.jpg">
+  <video id="vid" muted playsinline hidden></video>
+  <div id="figura" hidden></div>
+  <div id="passi" hidden></div>
+  <div id="sotto"><p id="testo" aria-live="polite"></p><div id="azioni"></div></div>
+  <button id="pausa" aria-label="Pausa" hidden><svg viewBox="0 0 24 24" fill="#fff6ec"><path d="M5 3h5v18H5zM14 3h5v18h-5z"/></svg></button>
+  <div id="fermo" hidden></div>
+  <section id="inizio">
+    <h1>La strada di Sofia</h1>
+    <p>Puntata 6: Il sorpasso</p>
+    <button class="b primo" id="continua" hidden>Continua</button>
+    <button class="b primo" id="it">Inizia</button>
+    <button class="b" id="es">Empezar con ayuda en español</button>
+    <a class="b piano" href="./">Menu</a>
+  </section>
+</main>
+<audio id="voce"></audio>
+<audio id="musica" loop></audio>
+<script src="comune.js"></script>
+<script src="motore.js"></script>
+<script src="domande.js"></script>
+<script>
+const PUNTATA=6,P='Pina';
+// Ogni voce: chi parla, sottotitolo italiano, sottotitolo spagnolo. Il file audio ha lo stesso nome.
+const T={...COMUNI,
+y0:[R,'Il camion porta via il baule. Devi passare avanti e fermarlo.','El camión se lleva el baúl. Tienes que adelantarlo y pararlo.'],
+y1:[D,'Superalo, Sofia! Fermiamolo!','¡Adelántalo, Sofia! ¡Parémoslo!'],
+y2:[S,'Aspetta! Non vedo niente!','¡Espera! ¡No veo nada!'],
+y3:[R,'Passi avanti, o resti dietro?','¿Adelantas, o te quedas atrás?'],
+q26:[R,'Passi, o resti dietro?','¿Adelantas, o te quedas atrás?'],
+q25:[R,'Restare dietro va bene. Ma qui puoi passare.','Quedarse atrás está bien. Pero aquí puedes adelantar.'],
+y4:[S,"Un'auto di fronte! Torno dietro!",'¡Un auto de frente! ¡Vuelvo atrás!'],
+r17:[R,'Passo solo se vedo lontano. Mai con la linea continua.','Adelanto solo si veo lejos. Nunca con línea continua.'],
+q21:[R,'Uno: guarda davanti. Tocca la strada.','Uno: mira adelante. Toca la pista.'],
+q22:[R,'Due: guarda dietro. Tocca lo specchietto.','Dos: mira atrás. Toca el espejo.'],
+q23:[R,"Aspetta! Nello specchietto c'è Marco!",'¡Espera! ¡En el espejo está Marco!'],
+q24:[R,'Tre: tocca la freccia a sinistra.','Tres: toca la direccional izquierda.'],
+y5:[R,"Marco ti sorpassa. E di fronte arriva un'auto!",'Marco te adelanta. ¡Y de frente viene un auto!'],
+q27:[R,'Cosa fai?','¿Qué haces?'],
+q28:[R,"Un'auto ti sorpassa. Cosa fai?",'Un auto te adelanta. ¿Qué haces?'],
+y6:[S,'Così ci facciamo male tutti!','¡Así nos hacemos daño todos!'],
+r19:[R,'Chi mi sorpassa, lo aiuto: sto a destra e non accelero.','A quien me adelanta, lo ayudo: voy a la derecha y no acelero.'],
+y7:[M,'Maledetta curva!','¡Maldita curva!'],
+y8:[R,"Davanti c'è un trattore. Guarda la sua freccia. Da che parte passi?",'Adelante hay un tractor. Mira su direccional. ¿Por qué lado pasas?'],
+q29:[R,'E adesso, da che parte passi?','Y ahora, ¿por qué lado pasas?'],
+y9:[S,'Girava proprio lì!','¡Volteaba justo ahí!'],
+r18:[R,'Passo a sinistra. A destra solo se lui gira a sinistra.','Adelanto por la izquierda. Por la derecha solo si él voltea a la izquierda.'],
+q30:[R,'Ecco il camion. Adesso tocca a te!','Ahí está el camión. ¡Ahora te toca a ti!'],
+y10:[R,'Sei passata! E il camion si ferma.','¡Lo lograste! Y el camión se detiene.'],
+y11:[P,'Marco mi paga per buttare tutto!','¡Marco me paga para botar todo!'],
+y12:[R,'5 domande, e apri il baule.','5 preguntas, y abres el baúl.'],
+y13:[R,"Sopra a tutto c'è una vecchia chiave.",'Encima de todo hay una llave antigua.'],
+y17:[R,'E una foto di tua madre, davanti a un cancello.','Y una foto de tu madre, delante de una reja.'],
+y14:[S,'«Sofia, la verità è qui.»','«Sofia, la verdad está aquí.»'],
+y15:[D,'Io conosco quella villa!','¡Yo conozco esa villa!'],
+y16:[R,"La strada sale in montagna. E dietro c'è Marco.",'La carretera sube a la montaña. Y detrás está Marco.'],
+fine6:[R,'Fine della sesta puntata. Brava!','Fin del sexto capítulo. ¡Muy bien!']};
+const VIDEO=['y0','y1','y2','y5','y7','y10','y11','y13','y14','y15','y16'],FOTO=['y2','y3','y4','y6','y8','y9','y12','y17'],LABBRA=['y1','y2','y7','y11','y14','y15'];
+const QUIZ=['v26','v27','v28','v29','v30'];
+const SFONDI={copertina:'y2',quiz:'y12',ripasso:'y3',dosso:'y3',tratteggiata:'y3',controlli:'y3',lato:'y8',sorpassato:'y3'};
+// Prove pratiche. Chi sbaglia vede cosa succede, ascolta la regola e riprova.
+const PROVE={
+dosso:ripasso=>finche(giocoPasso(ripasso?['curva','dueCorsie','continua','libera']:['fronte','libera','dosso','continua','dueCorsie'],!ripasso),async()=>{scena('y4');await dici('y4');figura(dosso(true),true)},'r17'),
+controlli:()=>controlli(),
+sorpassato:ripasso=>finche(giocoSorpassato(ripasso?'q28':'q27',ripasso?['destra','accelero','centro']:['accelero','destra','centro']),async()=>{scena('y6');await dici('y6');figura(sorpassata(),true);$('figura').firstChild.classList.add('fermo')},'r19'),
+lato:ripasso=>finche(giocoLato(ripasso?[['camion','','sx','q29'],['camion','sx','dx','q29'],['trattore','dx','sx','q29']]:[['trattore','sx','dx','y8','y9'],['camion','','sx','q29'],['camion','dx','sx','q29']]),async()=>{figura(daCheParte('trattore','sx'),true)},'r18')};
+PROVE.tratteggiata=PROVE.dosso;
+
+const CAPITOLI=[
+async function apertura(){
+  scena('y0');await dici('y0');await attesa(600);
+  scena('y1');await dici('y1');await attesa(400);
+  scena('y2');await dici('y2');await attesa(500);
+},
+async function possoPassare(){
+  scena('y3');
+  if(!await PROVE.dosso()){figura(dosso(true),true);await spiega('r17')}
+},
+async function marcoPassa(){
+  scena('y3');await controlli('marco');await attesa(300);
+  scena('y5');await dici('y5');await attesa(900);
+  if(!await PROVE.sorpassato()){figura(sorpassata(),true);$('figura').firstChild.classList.add('fermo');await spiega('r19')}
+  scena('y7');await dici('y7');await attesa(1200);
+},
+async function ilTrattore(){
+  scena('y8');await attesa(1600);
+  if(!await PROVE.lato()){figura(daCheParte('trattore','sx'),true);await spiega('r18')}
+},
+async function ilSorpasso(){
+  scena('y3');await dici('q30');
+  await controlli();
+  scena('y10');await dici('y10');await attesa(1800);
+  scena('y11');await dici('y11');await attesa(1500);
+},
+async function ilBaule(){
+  scena('y12');await dici('y12');
+  await quiz();
+},
+async function finale(){
+  scena('y13');await dici('y13');await attesa(1500);
+  scena('y17');await dici('y17');await attesa(700);
+  scena('y14');await dici('y14');await attesa(2000);
+  scena('y15');await dici('y15');await attesa(1100);
+  scena('y16');await dici('y16');await attesa(1800);
+  azioni(`<ul class="regole"><li>${dosso()}${L('Passo solo se vedo lontano','Adelanto solo si veo lejos')}</li><li>${daCheParte('trattore','sx')}${L('Passo a sinistra; a destra se lui gira a sinistra','Por la izquierda; por la derecha si él voltea a la izquierda')}</li><li>${sorpassata()}${L('Mi sorpassano: sto a destra e non accelero','Me adelantan: voy a la derecha y no acelero')}</li></ul><a class="b primo" href="quiz.html">${L('Quiz generale','Quiz general')}</a><button class="b piano">${L('Guarda di nuovo','Ver otra vez')}</button><a class="b piano" href="./">Menu</a>`);
+  mem.set('capitolo',0);dici('fine6');
+  await tocco([$('azioni').querySelector('button')]);zitto();azioni();scrivi();casa();
+}];
+casa();precarica();
+</script>
+</body>
+</html>

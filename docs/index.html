@@ -30,6 +30,7 @@
       <a class="scelta" href="3.html"><img src="media/t5b.jpg" alt=""><span><small>Puntata 3</small>Rosso</span></a>
       <a class="scelta" href="4.html"><img src="media/u0.jpg" alt=""><span><small>Puntata 4</small>Troppo veloce</span></a>
       <a class="scelta" href="5.html"><img src="media/x2.jpg" alt=""><span><small>Puntata 5</small>A un passo</span></a>
+      <a class="scelta" href="6.html"><img src="media/y1.jpg" alt=""><span><small>Puntata 6</small>Il sorpasso</span></a>
     </div>
     <div class="due lingua"><button class="b piano" data-l="it">Italiano</button><button class="b piano" data-l="es">Ayuda en español</button></div>
   </nav>
@@ -37,7 +38,7 @@
 <script src="comune.js"></script>
 <script>
 // Il menu: «Continua» riprende da dove eri, oppure si sceglie. La memoria è quella scritta dalle puntate.
-const TITOLI={1:"L'auto blu",2:'Il fratello',3:'Rosso',4:'Troppo veloce',5:'A un passo'};
+const TITOLI={1:"L'auto blu",2:'Il fratello',3:'Rosso',4:'Troppo veloce',5:'A un passo',6:'Il sorpasso'};
 function mostra(){
   const es=mem.get('lingua','it','')==='es',L=(i,e)=>es?e:i,iniziata=p=>mem.get('capitolo',0,p)>0,finita=p=>mem.get('errori',null,p)&&!iniziata(p),u=mem.get('ultima',1,'');
   const p=finita(u)?Object.keys(TITOLI).find(n=>!finita(n)):u,b=$('continua');
