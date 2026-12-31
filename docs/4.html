@@ -125,7 +125,7 @@ async function finale(){
   scena('u17');await dici('u17');await attesa(500);
   scena('u18');await dici('u18');await attesa(700);
   scena('u19');await dici('u19');await attesa(1500);
-  azioni(`<ul class="regole"><li>${segnoLimite(50)}${L('Città 50, campagna 90, cartello blu 110, autostrada 130','Ciudad 50, campo 90, cartel azul 110, autopista 130')}</li><li>${cartello('verde',true)}${L('Con la pioggia: 20 in meno','Con la lluvia: 20 menos')}</li><li><img src="${file('u4.jpg')}" alt="">${L('Un pallone? Rallento sempre','¿Una pelota? Siempre bajo la velocidad')}</li></ul><a class="b primo" href="quiz.html">${L('Quiz generale','Quiz general')}</a><button class="b piano">${L('Guarda di nuovo','Ver otra vez')}</button><a class="b piano" href="./">Menu</a>`);
+  azioni(`<ul class="regole"><li>${segnoLimite(50)}${L('Città 50, campagna 90, cartello blu 110, autostrada 130','Ciudad 50, campo 90, cartel azul 110, autopista 130')}</li><li>${cartello('verde',true)}${L('Con la pioggia: 20 in meno','Con la lluvia: 20 menos')}</li><li><img src="${file('u4.jpg')}" alt="">${L('Un pallone? Rallento sempre','¿Una pelota? Siempre bajo la velocidad')}</li></ul><a class="b primo" href="5.html">${L('Puntata 5: A un passo','Capítulo 5: A un paso')}</a><button class="b piano">${L('Guarda di nuovo','Ver otra vez')}</button><a class="b piano" href="./">Menu</a>`);
   mem.set('capitolo',0);dici('fine4');
   await tocco([$('azioni').querySelector('button')]);zitto();azioni();scrivi();casa();
 }];

@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<title>La strada di Sofia</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="description" content="Puntata 5: A un passo. Una serie dove decidi tu.">
+<meta property="og:title" content="La strada di Sofia">
+<meta property="og:description" content="Puntata 5: A un passo. Una serie dove decidi tu.">
+<meta property="og:image" content="https://avgolden1994-dot.github.io/la-strada-di-sofia/anteprima.jpg">
+<meta name="theme-color" content="#170a10">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Sofia">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icona-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;600;700&family=Yeseva+One&display=swap">
+<link rel="stylesheet" href="serie.css">
+</head>
+<body>
+<main>
+  <img id="img" alt="" src="media/x2.jpg">
+  <video id="vid" muted playsinline hidden></video>
+  <div id="figura" hidden></div>
+  <div id="passi" hidden></div>
+  <div id="sotto"><p id="testo" aria-live="polite"></p><div id="azioni"></div></div>
+  <button id="pausa" aria-label="Pausa" hidden><svg viewBox="0 0 24 24" fill="#fff6ec"><path d="M5 3h5v18H5zM14 3h5v18h-5z"/></svg></button>
+  <div id="fermo" hidden></div>
+  <section id="inizio">
+    <h1>La strada di Sofia</h1>
+    <p>Puntata 5: A un passo</p>
+    <button class="b primo" id="continua" hidden>Continua</button>
+    <button class="b primo" id="it">Inizia</button>
+    <button class="b" id="es">Empezar con ayuda en español</button>
+    <a class="b piano" href="./">Menu</a>
+  </section>
+</main>
+<audio id="voce"></audio>
+<audio id="musica" loop></audio>
+<script src="comune.js"></script>
+<script src="motore.js"></script>
+<script src="domande.js"></script>
+<script>
+const PUNTATA=5;
+// Ogni voce: chi parla, sottotitolo italiano, sottotitolo spagnolo. Il file audio ha lo stesso nome.
+const T={...COMUNI,
+x0:[R,'Il camion è a un passo. Un solo passo.','El camión está a un paso. Un solo paso.'],
+x1:[D,'Eri troppo vicina, Sofia!','¡Estabas demasiado cerca, Sofia!'],
+x2:[S,'Ma ho frenato subito!','¡Pero frené enseguida!'],
+x3:[R,'Quando vedi le luci rosse, premi il freno.','Cuando veas las luces rojas, pisa el freno.'],
+q14:[R,'Aspetta le luci rosse.','Espera las luces rojas.'],
+q15:[R,'Ecco quanto ci hai messo.','Esto es lo que demoraste.'],
+x4:[R,'In un secondo, a 100, fai 28 metri!','En un segundo, a 100, ¡avanzas 28 metros!'],
+q16:[R,'Vai a 50. Quanto spazio lasci?','Vas a 50. ¿Cuánto espacio dejas?'],
+q17:[R,'Adesso vai a 100. Quanto spazio lasci?','Ahora vas a 100. ¿Cuánto espacio dejas?'],
+q18:[R,'Vai a 130. Quanto spazio lasci?','Vas a 130. ¿Cuánto espacio dejas?'],
+x5:[S,"L'ho toccato! Ero troppo vicina!",'¡Lo toqué! ¡Estaba demasiado cerca!'],
+r14:[R,'Lascia i metri che fai in 1 secondo.','Deja los metros que avanzas en 1 segundo.'],
+x6:[R,'Dietro arriva Marco. È attaccato a voi.','Detrás llega Marco. Está pegado a ustedes.'],
+x7:[M,'Più veloce! Muoviti!','¡Más rápido! ¡Muévete!'],
+x8a:[R,'Marco va al doppio. La sua frenata, quanto diventa lunga?','Marco va al doble. ¿Cuánto se alarga su frenado?'],
+q19:[R,'Vai al doppio. La frenata, quanto diventa lunga?','Vas al doble. ¿Cuánto se alarga el frenado?'],
+r15:[R,'Velocità doppia: frenata 4 volte più lunga.','Velocidad doble: frenado 4 veces más largo.'],
+x8:[R,'Marco frena. Ma è troppo tardi.','Marco frena. Pero es demasiado tarde.'],
+x9:[M,'Ma io ho frenato!','¡Pero yo frené!'],
+x10:[R,'Conta, o non conta?','¿Cuenta, o no cuenta?'],
+q20:[R,'Conta, o non conta?','¿Cuenta, o no cuenta?'],
+r16:[R,'Conta ciò che allunga la frenata, o rallenta i riflessi.','Cuenta lo que alarga el frenado, o hace más lentos los reflejos.'],
+x11:[R,"5 domande, e scopri cosa c'è nel camion.",'5 preguntas, y descubres qué hay en el camión.'],
+x12:[R,'Il vento apre la porta.','El viento abre la puerta.'],
+x13:[S,'Quel baule è di mia madre!','¡Ese baúl es de mi madre!'],
+x14:[D,'Marco vende anche i suoi ricordi!','¡Marco vende también sus recuerdos!'],
+x15:[R,'Il camion riparte. Sofia non vuole perderlo.','El camión arranca. Sofia no quiere perderlo.'],
+fine5:[R,'Fine della quinta puntata. Brava!','Fin del quinto capítulo. ¡Muy bien!']};
+const VIDEO=['x0','x1','x2','x7','x8','x9','x12','x13','x14','x15'],FOTO=['x2','x3','x4','x5','x6','x8a','x10','x11'],LABBRA=['x1','x2','x7','x9','x13','x14'];
+const QUIZ=['v21','v22','v23','v24','v25'];
+const SFONDI={copertina:'x2',quiz:'x11',ripasso:'x10',spazio:'x3',doppio:'x8a',arresto:'x8a',conta:'x10'};
+// Prove pratiche. Chi sbaglia vede cosa succede, ascolta la regola e riprova.
+const PROVE={
+spazio:ripasso=>finche(giocoSpazio('x3',ripasso?[[130,8,'q18'],[50,3,'q16']]:[[50,3,'q16'],[100,6,'q17']]),async()=>{scena('x5');await dici('x5');figura(scalaSpazio(),true)},'r14'),
+doppio:(ripasso,prima=!ripasso)=>finche(async()=>{
+    scena('x8a');figura(doppio(true),true);
+    const b=[`<button class="b">${L('2 volte','2 veces')}</button>`,`<button class="b">${L('4 volte','4 veces')}</button>`];
+    azioni((ripasso?b.reverse():b).join(''));const tasti=[...$('azioni').children];dici(prima?'x8a':'q19');prima=false;
+    const r=await tocco(tasti),ok=r===tasti[ripasso?0:1];zitto();azioni();
+    figura(doppio(),true);scrivi('',L('4 volte più lunga','4 veces más largo'));if(ok)await attesa(1800);
+    return ok;
+  },async()=>{await attesa(1800);figura(doppio(false,true),true)},'r15'),
+conta:ripasso=>finche(giocoCarte(ripasso?['sonno','corsie','gomme','dietro','pioggia','motore']:['pioggia','motore','gomme','corsie','sonno','dietro'],!ripasso),async()=>{await attesa(700)},'r16')};
+PROVE.arresto=PROVE.doppio;
+
+const CAPITOLI=[
+async function apertura(){
+  scena('x0');await dici('x0');await attesa(500);
+  scena('x1');await dici('x1');await attesa(400);
+  scena('x2');await dici('x2');await attesa(500);
+},
+async function iRiflessi(){await riflessi()},
+async function laDistanza(){
+  if(!await PROVE.spazio()){figura(scalaSpazio(),true);await spiega('r14')}
+},
+async function marcoAttaccato(){
+  scena('x6');await dici('x6');await attesa(500);
+  scena('x7');await dici('x7');await attesa(500);
+  if(!await PROVE.doppio()){figura(doppio(false,true),true);await spiega('r15')}
+  scena('x8');await dici('x8');await attesa(2200);
+  scena('x9');await dici('x9');await attesa(900);
+},
+async function cosaConta(){
+  scena('x10');
+  if(!await PROVE.conta()){figura(treCarte('pioggia','gomme','sonno'),true);await spiega('r16')}
+},
+async function ilCamion(){
+  scena('x11');await dici('x11');
+  await quiz();
+},
+async function finale(){
+  scena('x12');await dici('x12');await attesa(1800);
+  scena('x13');await dici('x13');await attesa(700);
+  scena('x14');await dici('x14');await attesa(500);
+  scena('x15');await dici('x15');await attesa(1800);
+  azioni(`<ul class="regole"><li>${svg(numero(100,132,'1"','#ffd9a0',96).replace('<text ','<text text-anchor="middle" '),'Un secondo')}${L('Lascio i metri che faccio in 1 secondo','Dejo los metros que avanzo en 1 segundo')}</li><li>${svg(numero(100,132,'×4','#ff8d82',84).replace('<text ','<text text-anchor="middle" '),'Quattro volte')}${L('Velocità doppia: frenata 4 volte più lunga','Velocidad doble: frenado 4 veces más largo')}</li><li>${carta('pioggia')}${L('Pioggia o sonno: lascio più spazio','Lluvia o sueño: dejo más espacio')}</li></ul><a class="b primo" href="quiz.html">${L('Quiz generale','Quiz general')}</a><button class="b piano">${L('Guarda di nuovo','Ver otra vez')}</button><a class="b piano" href="./">Menu</a>`);
+  mem.set('capitolo',0);dici('fine5');
+  await tocco([$('azioni').querySelector('button')]);zitto();azioni();scrivi();casa();
+}];
+casa();precarica();
+</script>
+</body>
+</html>
