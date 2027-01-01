@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<title>La strada di Sofia</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="description" content="Puntata 7: Curva pericolosa. Una serie dove decidi tu.">
+<meta property="og:title" content="La strada di Sofia">
+<meta property="og:description" content="Puntata 7: Curva pericolosa. Una serie dove decidi tu.">
+<meta property="og:image" content="https://avgolden1994-dot.github.io/la-strada-di-sofia/anteprima.jpg">
+<meta name="theme-color" content="#170a10">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Sofia">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icona-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;600;700&family=Yeseva+One&display=swap">
+<link rel="stylesheet" href="serie.css">
+</head>
+<body>
+<main>
+  <img id="img" alt="" src="media/z2.jpg">
+  <video id="vid" muted playsinline hidden></video>
+  <div id="figura" hidden></div>
+  <div id="passi" hidden></div>
+  <div id="sotto"><p id="testo" aria-live="polite"></p><div id="azioni"></div></div>
+  <button id="pausa" aria-label="Pausa" hidden><svg viewBox="0 0 24 24" fill="#fff6ec"><path d="M5 3h5v18H5zM14 3h5v18h-5z"/></svg></button>
+  <div id="fermo" hidden></div>
+  <section id="inizio">
+    <h1>La strada di Sofia</h1>
+    <p>Puntata 7: Curva pericolosa</p>
+    <button class="b primo" id="continua" hidden>Continua</button>
+    <button class="b primo" id="it">Inizia</button>
+    <button class="b" id="es">Empezar con ayuda en español</button>
+    <a class="b piano" href="./">Menu</a>
+  </section>
+</main>
+<audio id="voce"></audio>
+<audio id="musica" loop></audio>
+<script src="comune.js"></script>
+<script src="motore.js"></script>
+<script src="domande.js"></script>
+<script>
+const PUNTATA=7;
+// Ogni voce: chi parla, sottotitolo italiano, sottotitolo spagnolo. Il file audio ha lo stesso nome.
+const T={...COMUNI,
+z0:[R,"La strada sale, piena di curve. In cima c'è la villa.",'La carretera sube, llena de curvas. Arriba está la villa.'],
+z1:[D,'Marco ci va ogni domenica. Da solo!','Marco va ahí todos los domingos. ¡Solo!'],
+z2:[S,'Cosa nasconde, lassù?','¿Qué esconde, allá arriba?'],
+z3:[R,"Triangolo con la punta in su: pericolo! Cosa c'è dopo?",'Triángulo con la punta hacia arriba: ¡peligro! ¿Qué hay después?'],
+q31:[R,"E questo? Cosa c'è dopo?",'¿Y esta? ¿Qué hay después?'],
+z4:[S,"Oddio! Non me l'aspettavo!",'¡Dios mío! ¡No me lo esperaba!'],
+r20:[R,'Triangolo con la punta in su: pericolo, tra poco. Rallento.','Triángulo con la punta hacia arriba: peligro, dentro de poco. Bajo la velocidad.'],
+z5:[R,'Scende la nebbia. Il segnale ti dice dove girare.','Baja la neblina. La señal te dice por dónde voltear.'],
+q32:[R,'Da che parte giri?','¿Hacia qué lado volteas?'],
+q33:[R,'E poi?','¿Y después?'],
+z6:[S,'Siamo sul bordo!','¡Estamos en el borde!'],
+r21:[R,'Leggi la freccia dal basso: la prima curva è la più vicina.','Lee la flecha desde abajo: la primera curva es la más cercana.'],
+z10:[R,'Una curva. Dove stai? Tocca la strada.','Una curva. ¿Dónde te pones? Toca la pista.'],
+z20:[S,'Un autobus! Per un pelo!','¡Un bus! ¡Por un pelo!'],
+r23:[R,'In curva sto vicino al bordo destro.','En la curva voy cerca del borde derecho.'],
+z8:[R,'Marco non guarda i segnali. E trova le mucche.','Marco no mira las señales. Y se encuentra con las vacas.'],
+z7:[M,'Via! Spostatevi! Ho fretta!','¡Fuera! ¡Muévanse! ¡Tengo prisa!'],
+z9:[R,'Leggi da sinistra a destra. La strada sale, o scende?','Lee de izquierda a derecha. ¿La carretera sube, o baja?'],
+q34:[R,'E questo? Sale, o scende?','¿Y esta? ¿Sube, o baja?'],
+q35:[R,'Scende molto. Come vai giù?','Baja mucho. ¿Cómo vas hacia abajo?'],
+z11:[S,'I freni non tengono più!','¡Los frenos ya no responden!'],
+r22:[R,'In discesa: marcia bassa, e pochi freni.','En bajada: marcha baja, y poco freno.'],
+z12:[M,'I freni! Non frena più!','¡Los frenos! ¡Ya no frena!'],
+z19:[R,'Marco ha frenato sempre. E i freni si sono bruciati.','Marco frenó todo el tiempo. Y los frenos se quemaron.'],
+z13:[R,'Ecco il cancello della foto.','Ahí está la reja de la foto.'],
+z14:[R,'5 domande, e provi la chiave.','5 preguntas, y pruebas la llave.'],
+z15:[S,'La chiave non entra!','¡La llave no entra!'],
+z16:[R,'La villa è vuota. Ma una luce si accende.','La villa está vacía. Pero una luz se enciende.'],
+z17:[D,"C'è qualcuno, lassù!",'¡Hay alguien, allá arriba!'],
+z18:[R,'Una donna. Con lo scialle di tua madre.','Una mujer. Con la manta de tu madre.'],
+fine7:[R,'Fine della settima puntata. Brava!','Fin del séptimo capítulo. ¡Muy bien!']};
+const VIDEO=['z0','z1','z2','z7','z12','z13','z15','z16','z17','z18'],FOTO=['z2','z5','z6','z9','z11','z14','z19','z20',...['mucche','cervo','massi','scivola','curve','curvadx','curvasx'].map(k=>'z'+k)],LABBRA=['z1','z2','z7','z12','z15','z17'];
+const QUIZ=['v31','v32','v33','v34','v35'];
+const SFONDI={copertina:'z2',quiz:'z14',ripasso:'zcurve',scivola:'zcurve',doppiaCurva:'z5',discesa:'z9',curvaDx:'zcurvadx'};
+// Prove pratiche. Chi sbaglia vede cosa succede, ascolta la regola e riprova.
+const PROVE={
+scivola:ripasso=>finche(giocoSegnale(ripasso?[['scivola','scivola','curve'],['curvasx','curvadx','curvasx'],['mucche','cervo','mucche']]:[['mucche','massi','mucche'],['cervo','cervo','mucche'],['massi','massi','scivola'],['scivola','curve','scivola'],['curvadx','curvasx','curvadx']],!ripasso),async()=>{},'r20'),
+doppiaCurva:ripasso=>finche(giocoCurve(ripasso?['curvedx','curve']:['curvasx','curvedx','curve']),async()=>{scena('z6');await dici('z6');scena('z5');figura(pericolo('curvedx'),true)},'r21'),
+curvaDx:()=>finche(giocoPosto,async()=>{scena('z20');await dici('z20');scena('zcurvadx');figura(postoInCurva(222),true)},'r23'),
+discesa:ripasso=>finche(giocoPendenza(ripasso?[['salita','q34'],['discesa','q34'],['come','q35']]:[['discesa','z9'],['come','q35'],['salita','q34']]),async()=>{scena('z9');figura(pendio(false,'marcia'),true)},'r22')};
+
+const CAPITOLI=[
+async function apertura(){
+  scena('z0');await dici('z0');await attesa(500);
+  scena('z1');await dici('z1');await attesa(700);
+  scena('z2');await dici('z2');await attesa(1500);
+},
+async function iTriangoli(){
+  if(!await PROVE.scivola()){figura(pericolo('mucche'),true);await spiega('r20')}
+},
+async function laNebbia(){
+  scena('z5');await dici('z5');await attesa(400);
+  if(!await PROVE.doppiaCurva()){figura(pericolo('curvedx'),true);await spiega('r21')}
+},
+async function laCurva(){
+  scena('zcurvadx');await attesa(900);
+  if(!await PROVE.curvaDx()){figura(postoInCurva(222),true);await spiega('r23')}
+  scena('zmucche');await dici('z8');await attesa(300);
+  scena('z7');await dici('z7');await attesa(900);
+},
+async function laDiscesa(){
+  scena('z9');await attesa(1500);
+  if(!await PROVE.discesa()){figura(pendio(false,'marcia'),true);await spiega('r22')}
+  scena('z12');await dici('z12');await attesa(2000);
+  scena('z19');await dici('z19');await attesa(900);
+},
+async function ilCancello(){
+  scena('z13');await dici('z13');await attesa(1200);
+  scena('z14');await dici('z14');
+  await quiz();
+},
+async function finale(){
+  scena('z15');await dici('z15');await attesa(2000);
+  scena('z16');await dici('z16');await attesa(1200);
+  scena('z17');await dici('z17');await attesa(2000);
+  scena('z18');await dici('z18');await attesa(2800);
+  azioni(`<ul class="regole"><li>${pericolo('mucche')}${L('Triangolo con la punta in su: pericolo, rallento','Triángulo con la punta hacia arriba: peligro, bajo la velocidad')}</li><li>${postoInCurva(222)}${L('In curva sto vicino al bordo destro','En la curva voy cerca del borde derecho')}</li><li>${pendio(false,'marcia')}${L('In discesa: marcia bassa e pochi freni','En bajada: marcha baja y poco freno')}</li></ul><a class="b primo" href="quiz.html">${L('Quiz generale','Quiz general')}</a><button class="b piano">${L('Guarda di nuovo','Ver otra vez')}</button><a class="b piano" href="./">Menu</a>`);
+  mem.set('capitolo',0);dici('fine7');
+  await tocco([$('azioni').querySelector('button')]);zitto();azioni();scrivi();casa();
+}];
+casa();precarica();
+</script>
+</body>
+</html>

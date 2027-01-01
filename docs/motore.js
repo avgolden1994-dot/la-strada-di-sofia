@@ -85,6 +85,7 @@ const trattore='<path d="M-24 4h9v36h-9zM15 4h9v36h-9zM-18-38h7v20h-7zM11-38h7v2
 const ROSSA=(x,y)=>mezzo('rossa',x,y,0,macchina('#c8102e','#c9ecff')),BIANCA=macchina('#f4f4f4','#4f87a8');
 const prato=(dentro,nome)=>`<svg viewBox="0 0 320 320" role="img" aria-label="${nome}"><rect width="320" height="320" rx="22" fill="#3d5a3a"/>${dentro}</svg>`;
 const rettilineo=(linea,dentro,nome)=>prato(`<path d="M96 0h128v320H96z" fill="#50525a"/><path d="M102 0v320M218 0v320" stroke="#fff" stroke-width="3"/><path d="M160 0v320" stroke="#fff" stroke-width="5"${linea?'':' stroke-dasharray="26 18"'}/>${dentro}${scritta(268,252,'Sofia')}`,nome);
+const dentro=d=>`<svg width="320" height="320">${d}</svg>`; // taglia quello che esce dal disegno
 const velo=(d,x,y)=>`<g id="velo"><path d="${d}" fill="#170a10"/>${numero(x,y,'?','#ffd9a0',54)}</g>`;
 const albero=(x,y)=>`<circle cx="${x}" cy="${y}" r="21" fill="#1f3d22"/><circle cx="${x-5}" cy="${y-6}" r="12" fill="#2f5a34"/>`;
 const curvaCieca=()=>prato(`<path d="M160 330V222Q160 100 330 100" fill="none" stroke="#50525a" stroke-width="122"/><path d="M160 330V222Q160 100 330 100" fill="none" stroke="#fff" stroke-width="5" stroke-dasharray="26 18"/>${mezzo('arriva',286,72,-90,BIANCA)}${albero(250,205)}${albero(284,232)}${albero(296,190)}${albero(252,256)}${velo('M214 0h84q22 0 22 22v148H226z',252,102)}${mezzo('davanti',197,186,12,camion)}${ROSSA(190,282)}`,'Una curva: non si vede chi arriva');
@@ -113,14 +114,57 @@ const cruscotto=(passo,chi='')=>{
     a='class="anello" fill="none" stroke="#ffd9a0" stroke-width="6"';
   return`<svg viewBox="0 0 320 320" role="img" aria-label="Il posto di guida"><path d="M0 176h320v122q0 22-22 22H22q-22 0-22-22z" fill="#7d1220"/>${zona(0,L('La strada davanti','La pista adelante'),'<path d="M34 6h252q16 0 18 16l12 158H4L16 22Q18 6 34 6z" fill="#a9cfe8"/><path d="M8 118q60-34 120-10 70-30 184 6l4 66H4z" fill="#4f7a45"/><path d="M148 92h26l112 88H40z" fill="#50525a"/><path d="M161 96v9M161 112v14M161 134v18M161 162v18" stroke="#fff" stroke-width="4"/><rect x="176" y="84" width="44" height="46" rx="3" fill="#aab0ba"/><path d="M198 84v46" stroke="#8b929e" stroke-width="2"/><path d="M180 126h8M208 126h8" stroke="#ff5a4b" stroke-width="5"/><path d="M182 131h9v5h-9zM205 131h9v5h-9z" fill="#111"/>',`<rect x="14" y="12" width="292" height="162" rx="16" ${a}/>`,40,36)}${zona(1,L('Lo specchietto','El espejo'),`<rect x="10" y="188" width="116" height="66" rx="16" fill="#17181b"/><path d="M18 210q0-14 14-14h72q14 0 14 14v36H18z" fill="#a9cfe8"/><path d="M18 222h100v24H18z" fill="#4f7a45"/><path d="M60 216h14l30 30H28z" fill="#50525a"/>${chi?'<g transform="translate(66 226)scale(.86)"><path d="M-27 21v-20l9-19h36l9 19v20z" fill="#17181b"/><path d="M-15-14h30l5 13h-40z" fill="#c9ecff"/><circle cx="-18" cy="8" r="5" fill="#fff3c4"/><circle cx="18" cy="8" r="5" fill="#fff3c4"/></g>':''}`,`<rect x="6" y="184" width="124" height="74" rx="20" ${a}/>`,122,194)}<circle cx="222" cy="262" r="50" fill="none" stroke="#17181b" stroke-width="13"/><path d="M174 262h96M222 262v48" stroke="#8b929e" stroke-width="9"/><circle cx="222" cy="262" r="14" fill="#17181b"/>${zona(2,L('La freccia a sinistra','La direccional izquierda'),'<path d="M172 276 84 292" stroke="#17181b" stroke-width="13" stroke-linecap="round"/><path d="M106 275 70 296l42 12z" fill="#ffb020"/><rect x="60" y="262" width="118" height="54" fill="transparent"/>',`<rect x="56" y="264" width="112" height="52" rx="18" ${a}/>`,150,304)}${passo>2?'<path d="M222 190h-24v-10l-20 17 20 17v-10h24z" fill="#35d673" class="lampeggia"/>':''}</svg>`;
 };
-const FIGURE={semaforo:()=>semaforo('rgv'),lampeggia:()=>semaforo('rgv'),vigile:()=>vigile('fronte'),vigileAlto:()=>vigile('alto'),stop:()=>segno.stop,tri:()=>segno.tri,inc:()=>disegna(false),svolta:()=>disegnaSvolta(),tre:()=>disegnaTre(['B','H','C'],true),tram:()=>disegnaTram(),citta:()=>ritaglio('8d8b8175','8 66 184 68','Cartello bianco con il nome di una città'),limiti:()=>ritaglio('9265cf5f','51 24 98 160','Cartello con i limiti generali in Italia'),limite:()=>ufficiale('fa617b37','Limite massimo di velocità 80'),pioggia:()=>cartello('verde',true),spazio:()=>spazio(4),doppio:()=>doppio(true),arresto,conta:()=>treCarte('pioggia','motore','gomme'),dosso:()=>dosso(),tratteggiata:()=>PASSO.libera[3](),controlli:()=>cruscotto(-1),lato:()=>daCheParte('trattore','sx'),sorpassato:sorpassata,pallone:()=>`<img class="vigile" src="${file('u4.jpg')}" alt="Un pallone sulla strada">`};
+// Segnali di pericolo: figura ufficiale, parole semplici, parole dell'esame. Le foto di cosa c'è dopo si chiamano z + nome.
+const PERICOLI={
+mucche:['2aca17bf',['Mucche','Vacas'],'animali domestici vaganti'],
+cervo:['36afb52a',['Animali del bosco','Animales del bosque'],'animali selvatici'],
+massi:['a50e7952',['Cadono sassi','Caen piedras'],'caduta di massi da destra'],
+scivola:['9557ea08',['La strada scivola','La pista resbala'],'strada sdrucciolevole'],
+curvadx:['34d83af0',['Curva a destra','Curva a la derecha'],'curva pericolosa a destra'],
+curvasx:['20d19495',['Curva a sinistra','Curva a la izquierda'],'curva pericolosa a sinistra'],
+curve:['f3d65cdd',['Due curve','Dos curvas'],'doppia curva, la prima a sinistra'],
+curvedx:['a49a8cac',['Due curve','Dos curvas'],'doppia curva, la prima a destra'],
+discesa:['f765bd82',['La strada scende','La carretera baja'],'discesa pericolosa'],
+salita:['e00977c3',['La strada sale','La carretera sube'],'salita ripida']};
+const pericolo=k=>ufficiale(PERICOLI[k][0],'Segnale di pericolo');
+const cartellino=(k,x,y,l)=>`<rect x="${x}" y="${y}" width="${l}" height="${l}" rx="14" fill="#fff"/><image href="quiz/fig/${PERICOLI[k][0]}.jpeg" x="${x+4}" y="${y+4}" width="${l-8}" height="${l-8}"/>`;
+// Strada nella nebbia: punti [x,y,gradi] lungo le curve, sulla linea bianca o spostati a destra (la corsia di Sofia).
+const GIRI={curvadx:['dx'],curvasx:['sx'],curve:['sx','dx'],curvedx:['dx','sx']};
+function percorso(giri,scarto=0){
+  const R=60,cos=g=>Math.cos(g*Math.PI/180),sin=g=>Math.sin(g*Math.PI/180);
+  let x=giri[0]==='dx'?100:220,y=262,h=0;const p=[[x,370,0],[x,y,0]];
+  for(const g of giri){
+    const s=g==='dx'?1:-1,cx=x+s*R*cos(h),cy=y+s*R*sin(h);
+    for(let i=1;i<7;i++){const k=h+s*15*i;p.push([cx-s*R*cos(k),cy-s*R*sin(k),k])}
+    [x,y,h]=p.at(-1);
+  }
+  p.push([x+300*sin(h),y-300*cos(h),h]);
+  return p.map(([x,y,h])=>[x+scarto*cos(h),y+scarto*sin(h),h]);
+}
+const nebbia=k=>{
+  const giri=GIRI[k],d='M'+percorso(giri).map(([x,y])=>x.toFixed(1)+' '+y.toFixed(1)).join('L'),destra=giri[0]==='dx';
+  const banco=(id,sx)=>`<path id="${id}" d="${sx?'M0 0H162q14 40 0 80t0 80 2 92Q80 236 0 252z':'M320 0H162q14 40 0 80t0 80 2 92q84-16 156 0z'}" fill="#dfe5ea"/>`;
+  return prato(dentro(`<path d="${d}" fill="none" stroke="#50525a" stroke-width="84" stroke-linejoin="round"/><path d="${d}" fill="none" stroke="#fff" stroke-width="4" stroke-dasharray="18 13"/>${ROSSA(percorso(giri,20)[0][0],292)}${banco('velo1',destra)}${banco('velo2',!destra)}${cartellino(k,destra?8:166,8,146)}`),'Una strada nella nebbia, e il segnale');
+};
+// Curva cieca a destra, da vicino. x = dove sta Sofia; senza x si tocca il posto giusto.
+const postoInCurva=x=>{
+  const posto=(id,x,nome)=>`<g id="${id}" class="auto" role="button" tabindex="0" aria-label="${nome}"><rect x="${x-25}" y="200" width="50" height="120" fill="transparent"/><g transform="translate(${x} 262)" opacity=".55">${macchina('#c8102e','#c9ecff')}</g><rect class="anello" x="${x-18}" y="230" width="36" height="64" rx="11" fill="none" stroke="#ffd9a0" stroke-width="4"/></g>`;
+  return prato(dentro(`<path d="M150 340V230Q150 110 270 110H340" fill="none" stroke="#50525a" stroke-width="190"/><path d="M59 340V230Q59 19 270 19H340M241 340V230Q241 201 270 201H340" fill="none" stroke="#fff" stroke-width="3"/><path d="M150 340V230Q150 110 270 110H340" fill="none" stroke="#fff" stroke-width="5" stroke-dasharray="26 18"/>${mezzo('arriva',300,62,-90,autobus('#2f6fb3'))}${albero(284,236)}${albero(298,280)}${albero(270,284)}<path d="M252 211q30-8 68 2v44l-30-12-26 10z" fill="#8d8a86"/>${velo('M206 0h92q22 0 22 22v196h-66Q232 110 206 0z',252,112)}${x?ROSSA(x,262):posto('centro',172,L('Vicino alla riga bianca','Cerca de la línea blanca'))+posto('bordo',222,L('Vicino al bordo destro','Cerca del borde derecho'))}`),'Una curva a destra: non si vede chi arriva');
+};
+// Strada che scende o che sale, di lato: si legge da sinistra a destra, come il segnale. come = marcia bassa, freno sempre premuto, frizione
+const pendio=(su,come)=>{
+  const ruote=come==='freno'?'<circle cx="7" cy="122" r="5.500" fill="#ff4b1f"/><circle cx="20" cy="122" r="5.500" fill="#ff4b1f"/><g fill="#dfe5ea" opacity=".85"><circle cx="0" cy="112" r="5"/><circle cx="-7" cy="106" r="6.500"/><circle cx="-16" cy="100" r="8"/></g>':'',
+    detto={marcia:'2ª',frizione:'!'}[come];
+  return`<svg viewBox="0 0 344 250" role="img" aria-label="${su?'Una strada che sale':'Una strada che scende'}"><path d="${su?'M0 210 344 90V236q0 14-14 14H14q-14 0-14-14z':'M0 90 344 210V236q0 14-14 14H14q-14 0-14-14z'}" fill="#50525a"/><path d="${su?'M0 222 344 102':'M0 102 344 222'}" stroke="#fff" stroke-width="3" stroke-dasharray="14 10"/>${cartellino(su?'salita':'discesa',su?8:204,4,112)}${sulDosso('rossa',16,su?204:96,su?-19.2:19.2,1.9,`<g transform="translate(0 -125)">${lato(0,'#e0182f')}${ruote}${detto?`<circle cx="14" cy="90" r="10" fill="#fff6ec"/><text x="14" y="94.500" text-anchor="middle" font-family="Lexend,Verdana" font-weight="700" font-size="11" fill="#170a10">${detto}</text>`:''}</g>`)}</svg>`;
+};
+const FIGURE={semaforo:()=>semaforo('rgv'),lampeggia:()=>semaforo('rgv'),vigile:()=>vigile('fronte'),vigileAlto:()=>vigile('alto'),stop:()=>segno.stop,tri:()=>segno.tri,inc:()=>disegna(false),svolta:()=>disegnaSvolta(),tre:()=>disegnaTre(['B','H','C'],true),tram:()=>disegnaTram(),citta:()=>ritaglio('8d8b8175','8 66 184 68','Cartello bianco con il nome di una città'),limiti:()=>ritaglio('9265cf5f','51 24 98 160','Cartello con i limiti generali in Italia'),limite:()=>ufficiale('fa617b37','Limite massimo di velocità 80'),pioggia:()=>cartello('verde',true),spazio:()=>spazio(4),doppio:()=>doppio(true),arresto,conta:()=>treCarte('pioggia','motore','gomme'),dosso:()=>dosso(),tratteggiata:()=>PASSO.libera[3](),controlli:()=>cruscotto(-1),lato:()=>daCheParte('trattore','sx'),sorpassato:sorpassata,scivola:()=>pericolo('scivola'),doppiaCurva:()=>pericolo('curvedx'),discesa:()=>pericolo('discesa'),curvaDx:()=>pericolo('curvadx'),pallone:()=>`<img class="vigile" src="${file('u4.jpg')}" alt="Un pallone sulla strada">`};
 const ufficiale=(f,nome)=>`<img class="vigile" src="quiz/fig/${f}.jpeg" alt="${nome}">`; // figura dell'elenco ministeriale
 const ritaglio=(f,parte,nome)=>`<svg viewBox="${parte}" role="img" aria-label="${nome}"><image href="quiz/fig/${f}.jpeg" width="200" height="200"/></svg>`; // la stessa figura senza il bianco intorno, per leggerla meglio
 const spento=h=>h.replace(/ id="\w+"/g,'').replace(/class="auto" role="button" tabindex="0"/g,'class="fermo"'); // disegno da guardare, non da toccare
-// Muove un veicolo lungo punti [x,y,gradi] a velocità costante, partendo da dove si trova.
+// Muove un veicolo lungo punti [x,y,gradi] a velocità costante, partendo dal disegno o da dove era arrivato (da).
 const DRITTO=[0,-300,0],GIRA=[[0,-78,0],[-14,-108,-45],[-50,-121,-90],[-240,-121,-90]];
-function muovi(id,punti,ms=1600){
-  const v=[[0,0,0],...punti],d=v.map(()=>0);
+function muovi(id,punti,ms=1600,da=[0,0,0]){
+  const v=[da,...punti],d=v.map(()=>0);
   for(let i=1;i<v.length;i++)d[i]=d[i-1]+Math.hypot(v[i][0]-v[i-1][0],v[i][1]-v[i-1][1]);
   $(id).querySelector('.va').animate(v.map(([x,y,g],i)=>({transform:`translate(${x}px,${y}px) rotate(${g}deg)`,offset:d[i]/d.at(-1)})),{duration:matchMedia('(prefers-reduced-motion:reduce)').matches?1:ms,fill:'forwards'});
 }
@@ -320,6 +364,86 @@ const giocoLato=passi=>{
       muovi('rossa',ok?[[x,-62,0],[x,-320,0]]:[[x*.8,-54,s*12]],ok?2200:1100);await attesa(ok?2000:1500);
       if(!ok){if(scenaErrore){scena(scenaErrore);await dici(scenaErrore)}return false}
       if(i<passi.length-1)nota(true);
+    }
+    return true;
+  };
+};
+// Cosa c'è dopo il segnale? passi = [segnale, foto a sinistra, foto a destra]. Chi sbaglia si trova davanti la cosa vera.
+const giocoSegnale=(passi,prima)=>{
+  let i=0;
+  return async()=>{
+    for(;i<passi.length;i++){
+      const [k,...foto]=passi[i],[,nome,esame]=PERICOLI[k];figura(pericolo(k),true);
+      azioni(`<div class="due" style="display:grid;gap:12px">${foto.map(f=>`<button class="foto"><img src="${file(`z${f}.jpg`)}" alt="${L(...PERICOLI[f][1])}"></button>`).join('')}</div>`);
+      const tasti=[...$('azioni').querySelectorAll('button')];dici(prima?'z3':'q31');prima=false;
+      const ok=foto[tasti.indexOf(await tocco(tasti))]===k;zitto();azioni();scena('z'+k);
+      if(!ok){await dici('z4');figura(pericolo(k),true);return false}
+      if(i<passi.length-1)nota(true);
+      scrivi(L(...nome),`${L("All'esame",'En el examen')}: «${esame}»`);await attesa(2400);
+    }
+    return true;
+  };
+};
+// Nella nebbia si gira come dice il segnale, una curva alla volta. La curva giusta scopre la strada.
+const giocoCurve=passi=>{
+  let i=0;
+  return async()=>{
+    for(;i<passi.length;i++){
+      const giri=GIRI[passi[i]],[,nome,esame]=PERICOLI[passi[i]],p=percorso(giri,20),qui=([x,y,h])=>[x-p[0][0],y-292,h];figura(nebbia(passi[i]),true);
+      for(const [n,giusto] of giri.entries()){
+        const da=n?qui(p[7]):[0,0,0];
+        azioni(`<div class="due" style="display:grid;gap:12px"><button class="b"><span class="segnetto">←</span>${L('A sinistra','A la izquierda')}</button><button class="b">${L('A destra','A la derecha')}<span class="segnetto">→</span></button></div>`);
+        const [sx,dx]=$('azioni').querySelectorAll('button');dici(n?'q33':'q32');
+        const r=await tocco([sx,dx])===sx?'sx':'dx';zitto();azioni();$('velo'+(n+1)).remove();
+        if(r!==giusto){
+          const [x,y,h]=n?da:qui(p[1]),k=h+(r==='dx'?40:-40),a=k*Math.PI/180;
+          muovi('rossa',[[x,y,h],[x+62*Math.sin(a),y-62*Math.cos(a),k]],1000,da);await attesa(1400);return false;
+        }
+        const ultima=n===giri.length-1;if(ultima)$('velo2')?.remove();
+        muovi('rossa',p.slice(n?8:1,ultima?undefined:8).map(qui),ultima?2600:1300,da);await attesa(ultima?1700:1300);
+        if(!ultima)nota(true);
+      }
+      if(i<passi.length-1)nota(true);
+      scrivi(L(...nome),`${L("All'esame",'En el examen')}: «${esame}»`);await attesa(2200);
+    }
+    return true;
+  };
+};
+// Dove sto in una curva cieca? Dall'altra parte arriva un autobus che taglia la curva.
+const giocoPosto=async()=>{
+  figura(postoInCurva(),true);dici('z10');
+  const ok=(await tocco([$('centro'),$('bordo')])).id==='bordo';zitto();
+  figura(postoInCurva(ok?222:172),true);$('velo').remove();
+  muovi('arriva',[[-60,2,0],[-120,40,-45],[-152,92,-75],[-160,132,-90],...(ok?[[-160,380,-90]]:[])],ok?2400:1100);await attesa(ok?2300:1500);
+  return ok;
+};
+// Salita o discesa, e come si scende. passi = [discesa | salita | come, battuta]. Chi legge male il segnale vede la strada vera e rilegge.
+const giocoPendenza=passi=>{
+  let i=0;
+  return async()=>{
+    for(;i<passi.length;i++){
+      const [k,frase]=passi[i],su=k==='salita';
+      if(k==='come'){
+        figura(pendio(false),true);
+        const scelte={freno:['Tengo il freno sempre premuto','Tengo el freno siempre pisado'],marcia:['Marcia bassa, e pochi freni','Marcha baja, y poco freno'],frizione:['Premo la frizione','Piso el embrague']},ordine=Object.keys(scelte);
+        azioni(ordine.map(s=>`<button class="b">${L(...scelte[s])}</button>`).join(''));dici(frase);
+        const tasti=[...$('azioni').children],r=ordine[tasti.indexOf(await tocco(tasti))],ok=r==='marcia',x=ok?215:360;zitto();azioni();
+        figura(pendio(false,r),true);muovi('rossa',[[x,x*.349,0]],ok?3000:1400);await attesa(ok?2700:1600);
+        if(!ok){if(r==='freno'){scena('z11');await dici('z11')}return false}
+        scrivi(L('Il motore ti frena','El motor te frena'),`${L("All'esame",'En el examen')}: «inserendo una marcia bassa»`);
+      }else{
+        for(let b=frase;;b='z9'){
+          figura(pericolo(k),true);
+          azioni(`<div class="due" style="display:grid;gap:12px"><button class="b"><span class="segnetto">↗</span>${L('Sale','Sube')}</button><button class="b"><span class="segnetto">↘</span>${L('Scende','Baja')}</button></div>`);
+          const [sale,scende]=$('azioni').querySelectorAll('button');dici(b);
+          const ok=(await tocco([sale,scende])===sale)===su;zitto();azioni();if(!ok)nota(false);
+          figura(pendio(su),true);muovi('rossa',[[215,su?-75:75,0]],2000);scrivi(L(...PERICOLI[k][1]));await attesa(2300);
+          if(ok)break;
+        }
+        scrivi(L(...PERICOLI[k][1]),su?L('Anche in salita: marcia bassa','También en subida: marcha baja'):L('10% = quanto scende. Non è la velocità!','10% = cuánto baja. ¡No es la velocidad!'));
+      }
+      if(i<passi.length-1)nota(true);
+      await attesa(2600);
     }
     return true;
   };

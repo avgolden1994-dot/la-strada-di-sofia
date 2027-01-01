@@ -124,7 +124,7 @@ async function finale(){
   scena('y14');await dici('y14');await attesa(2000);
   scena('y15');await dici('y15');await attesa(1100);
   scena('y16');await dici('y16');await attesa(1800);
-  azioni(`<ul class="regole"><li>${dosso()}${L('Passo solo se vedo lontano','Adelanto solo si veo lejos')}</li><li>${daCheParte('trattore','sx')}${L('Passo a sinistra; a destra se lui gira a sinistra','Por la izquierda; por la derecha si él voltea a la izquierda')}</li><li>${sorpassata()}${L('Mi sorpassano: sto a destra e non accelero','Me adelantan: voy a la derecha y no acelero')}</li></ul><a class="b primo" href="quiz.html">${L('Quiz generale','Quiz general')}</a><button class="b piano">${L('Guarda di nuovo','Ver otra vez')}</button><a class="b piano" href="./">Menu</a>`);
+  azioni(`<ul class="regole"><li>${dosso()}${L('Passo solo se vedo lontano','Adelanto solo si veo lejos')}</li><li>${daCheParte('trattore','sx')}${L('Passo a sinistra; a destra se lui gira a sinistra','Por la izquierda; por la derecha si él voltea a la izquierda')}</li><li>${sorpassata()}${L('Mi sorpassano: sto a destra e non accelero','Me adelantan: voy a la derecha y no acelero')}</li></ul><a class="b primo" href="7.html">${L('Puntata 7: Curva pericolosa','Capítulo 7: Curva peligrosa')}</a><button class="b piano">${L('Guarda di nuovo','Ver otra vez')}</button><a class="b piano" href="./">Menu</a>`);
   mem.set('capitolo',0);dici('fine6');
   await tocco([$('azioni').querySelector('button')]);zitto();azioni();scrivi();casa();
 }];
